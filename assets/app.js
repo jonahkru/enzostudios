@@ -3,7 +3,7 @@
 const SHIPPING = 4.95;               // muss zu versand.html passen
 const DELIVERY = "1 bis 3 Werktage"; // Lieferzeit, muss zu versand.html passen
 const CONTACT_EMAIL = "info@enzostudios.de";
-// Formulare (Kontakt, Widerruf) senden an dieses PHP-Skript. Auf GitHub Pages läuft kein PHP,
+// Das Widerrufsformular sendet an dieses PHP-Skript. Auf GitHub Pages läuft kein PHP,
 // dann öffnet sich automatisch das E-Mail-Programm mit der fertigen Nachricht.
 const FORM_ENDPOINT = "api/senden.php";
 // Pflichtangaben nach der EU-Produktsicherheitsverordnung (GPSR) für Pokémon-Produkte.
@@ -203,9 +203,9 @@ function initGames() {
   document.querySelectorAll(".soon").forEach(s => s.addEventListener("click", e => { if (e.target === s) s.classList.remove("open"); }));
 }
 
-// ---------- Formulare: Kontakt und Widerruf ----------
+// ---------- Formular: Widerruf ----------
 function initForms() {
-  document.querySelectorAll("#contactForm, #withdrawForm").forEach(f => {
+  document.querySelectorAll("#withdrawForm").forEach(f => {
     const kind = f.dataset.kind || "kontakt";
     const out = f.querySelector("[role=status]");
     const show = (cls, html) => { out.className = "notice " + cls; out.innerHTML = html; out.scrollIntoView({ block: "nearest" }); };

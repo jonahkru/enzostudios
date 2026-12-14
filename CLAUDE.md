@@ -31,10 +31,9 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `shop.html`: nur großer Titel „Shop“, darunter Suche, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“ (keine Set-Buttons)
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
-- `kontakt.html`: ein Satz, große E-Mail-Adresse, Button „Jetzt kontaktieren“ (mailto) und darunter ein kleines Formular (`#formular`).
-  Das Formular ist rechtlich nötig (zweiter schneller Kontaktweg neben E-Mail, EuGH C-298/07), nicht entfernen.
+- `kontakt.html`: ein Satz, große E-Mail-Adresse und Button „Jetzt kontaktieren“ (mailto). Kein Kontaktformular (Jonahs ausdrücklicher Wunsch, auch nachdem auf das Risiko hingewiesen wurde: ohne zweiten schnellen Kontaktweg neben E-Mail ist das Impressum angreifbar, EuGH C-298/07).
 - `agb.html`, `widerruf.html` (Belehrung + Muster-Formular), `versand.html`, `vertrag-widerrufen.html` (Widerrufsfunktion nach § 356a BGB, Pflicht seit 19.06.2026)
-- `api/senden.php`: verschickt Kontaktanfragen und Widerrufe (inkl. Eingangsbestätigung an den Kunden). Läuft erst nach dem Umzug auf
+- `api/senden.php`: verschickt Widerrufe (Kontakt-Zweig ungenutzt) (inkl. Eingangsbestätigung an den Kunden). Läuft erst nach dem Umzug auf
   PHP-Webspace; auf GitHub Pages fallen beide Formulare automatisch auf das E-Mail-Programm zurück (`initForms()` in `app.js`).
 - `konto.html`: nur Weiterleitung zur Startseite. Profilbereich, Merkliste und Vormerken wurden auf Jonahs Wunsch entfernt.
 - `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
@@ -47,7 +46,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214f`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214g`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.

@@ -1,5 +1,5 @@
 <?php
-// Enzo Studios · Versand von Kontaktanfragen und Widerrufen per E-Mail.
+// Enzo Studios · Versand von Widerrufen per E-Mail (Kontaktformular derzeit nicht auf der Seite).
 // Läuft erst nach dem Umzug auf einen Webspace mit PHP (GitHub Pages führt kein PHP aus;
 // dort fällt die Seite automatisch auf das E-Mail-Programm zurück).
 // Wichtig: Die Absenderadresse muss zur Domain gehören und der Mailserver des Hosters
