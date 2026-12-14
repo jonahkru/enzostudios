@@ -87,7 +87,7 @@ Am besten über `admin.html`. Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta
 - Kein Arbeitgebername für die aktuelle Festanstellung auf der Seite, außer Jonah wünscht es ausdrücklich.
 - Keine erfundenen Kundennamen, Bewertungen oder Zahlen.
 - Keine Gedankenstriche (– oder —) in Texten der Website. Bindestriche in Wörtern (E-Mail, Top-Trainer-Box) sind in Ordnung.
-- Keine Laufbahn, keine Firmennamen und keine Jobbezeichnungen von Jonah auf der Seite. Kein LinkedIn-Button.
+- Keine Laufbahn, keine Firmennamen, keine Studiengänge/Abschlüsse und keine Jobbezeichnungen von Jonah bei anderen Firmen auf der Seite. Bei Enzo Studios ist er „CEO, Gründer und Inhaber“. Kein LinkedIn-Button.
 - „Eigene Produkte“ nicht im Slogan oder im Text darunter.
 
 ## Offene Punkte
