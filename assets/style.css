@@ -175,8 +175,8 @@ a.game:hover{transform:translateY(-3px)}
 .store:hover{box-shadow:0 0 22px rgba(255,255,255,.25);transform:translateY(-1px)}
 .store:active{transform:scale(.97)}
 .store img{height:44px;width:auto}
-.store.gp{height:44px;overflow:hidden;width:148px}
-.store.gp img{height:58px;max-width:none;margin:-7px 0 0 -1px}
+.store.gp{height:44px;overflow:hidden;width:auto;padding:0 1px}
+.store.gp img{height:58px;width:auto;max-width:none;margin:-7px 0 0}
 .store.steam{background:#000;border:1px solid #a6a6a6;border-radius:8px;padding:0 14px;display:flex;align-items:center}
 .store.steam img{height:24px}
 .soon{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(8,8,9,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .25s}
