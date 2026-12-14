@@ -474,18 +474,26 @@ function initSnakes() {
   }
 
   const idxAt = (cum, v) => { let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < v) lo = m + 1; else hi = m; } return lo; };
+  // exakter Punkt auf der Linie (zwischen zwei Abtastpunkten interpoliert), damit nichts in 4-px-Schritten springt
+  const pointAt = (s, v) => {
+    const i = Math.max(1, idxAt(s.cum, v)), c0 = s.cum[i - 1], c1 = s.cum[i];
+    const t = c1 > c0 ? (v - c0) / (c1 - c0) : 0, p0 = s.pts[i - 1], p1 = s.pts[i];
+    return [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t];
+  };
+  const f2 = n => n.toFixed(2);
   function subPath(s, a, b) {
     a = Math.max(0, a); b = Math.min(s.L, b);
-    if (b - a < 1) return "";
-    const i0 = idxAt(s.cum, a), i1 = idxAt(s.cum, b);
-    let d = `M${s.pts[i0][0].toFixed(1)} ${s.pts[i0][1].toFixed(1)}`;
-    for (let i = i0 + 1; i <= i1; i++) d += `L${s.pts[i][0].toFixed(1)} ${s.pts[i][1].toFixed(1)}`;
-    return d;
+    if (b - a < .5) return "";
+    const pa = pointAt(s, a), pb = pointAt(s, b);
+    let d = `M${f2(pa[0])} ${f2(pa[1])}`;
+    for (let i = idxAt(s.cum, a); i < s.pts.length && s.cum[i] < b; i++) if (s.cum[i] > a) d += `L${f2(s.pts[i][0])} ${f2(s.pts[i][1])}`;
+    return d + `L${f2(pb[0])} ${f2(pb[1])}`;
   }
 
-  let cur = scrollY, t0 = performance.now();
+  let cur = scrollY, t0 = performance.now(), last = t0;
   function frame(now) {
-    cur += (scrollY - cur) * .12;
+    const dt = Math.min(64, now - last); last = now;
+    cur += (scrollY - cur) * (1 - Math.pow(.85, dt / 16.7));
     const t = (now - t0) / 1000;
     const top = scrollY - 200, bottom = scrollY + innerHeight + 200;
     for (const s of snakes) {
@@ -512,6 +520,53 @@ function initSnakes() {
       if (Math.abs(w - lastW) > 20 || Math.abs(h - lastH) > 40) { lastW = w; lastH = h; build(); if (reduceMotion) frame(performance.now()); }
     }, 300);
   }).observe(document.body);
+}
+
+// Weiches Scrollen mit dem Mausrad bzw. Trackpad (wie bei Lenis): Das Rad setzt ein Ziel,
+// die Seite gleitet in jedem Bild ein Stück dorthin. Touch-Geräte und reduzierte Bewegung behalten das normale Scrollen.
+function initSmoothScroll() {
+  if (reduceMotion || matchMedia("(pointer: coarse)").matches) return;
+  const root = document.documentElement;
+  let target = scrollY, current = scrollY, running = false, last = 0;
+  const maxY = () => root.scrollHeight - innerHeight;
+  const innerScrolls = (el, dy) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1)
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  };
+  const step = now => {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    current += (target - current) * (1 - Math.pow(.88, dt / 16.7));
+    if (Math.abs(target - current) < .4) { current = target; running = false; }
+    scrollTo({ top: current, behavior: "instant" });
+    if (running) requestAnimationFrame(step); else last = 0;
+  };
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector(".drawer.open, .modal.open, .nav-links.open")) return;
+    const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (innerScrolls(e.target, dy)) return;
+    e.preventDefault();
+    if (!running) target = current = scrollY;
+    target = Math.max(0, Math.min(maxY(), target + dy));
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }, { passive: false });
+  // Tastatur, Scrollbalken, Anker: dann übernimmt der Browser, wir folgen nur
+  addEventListener("scroll", () => { if (!running) target = current = scrollY; }, { passive: true });
+  root.style.scrollBehavior = "auto";
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    target = Math.max(0, Math.min(maxY(), el.getBoundingClientRect().top + scrollY - 80));
+    current = scrollY;
+    if (!running) { running = true; requestAnimationFrame(step); }
+  });
 }
 
 function initScrollEffects() {
@@ -546,5 +601,6 @@ function initScrollEffects() {
   if (typeof PRODUCTS !== "undefined") initProfile();
   initCart();
   initSnakes();
+  initSmoothScroll();
   initScrollEffects();
 }

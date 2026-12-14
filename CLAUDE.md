@@ -31,7 +31,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `shop.html`: nur großer Titel „Shop“, darunter Suche, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“ (keine Set-Buttons)
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
-- `kontakt.html`: Kontaktformular. Ohne `CONTACT_ENDPOINT` in `assets/app.js` öffnet es das E-Mail-Programm mit fertiger Nachricht.
+- `kontakt.html`: Kontaktformular ohne Seitenkasten und ohne Untertitel. Ohne `CONTACT_ENDPOINT` in `assets/app.js` öffnet es das E-Mail-Programm mit fertiger Nachricht.
 - `konto.html`: Profil, Merkliste, Vormerkungen. Wird nur im Browser gespeichert (Local Storage), keine echten Konten.
 - `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
   nur GitHub-Nutzer `jonahkru`. Schreibt `assets/produkte.js` und hochgeladene Bilder (`img/produkte/`) per GitHub-API direkt auf `main`.
@@ -42,6 +42,9 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `img/`: Logo `splash_screen.png` (per CSS-Crop in `.brand`), unoVenti-Symbol `Design ohne Titel 17.png`, `obsidian-line-icon.svg`,
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
+
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214c`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.
 `<body data-page="home|digital|dev|shop|about|kontakt|konto|admin">` markiert den aktiven Menüpunkt.
