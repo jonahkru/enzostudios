@@ -8,7 +8,7 @@ Sprache der Website: Deutsch, Kunden werden gesiezt.
 
 Firmenauftritt (digitale Dienstleistungen: Websites, App-Design, Workflow-Optimierung, Automatisierung & KI,
 Marketing, Branding) plus Vorstellung der eigenen Spiele und ein Shop für Pokémon-Sammelkarten.
-Der Shop wird aktuell B2B-Händlern gezeigt. Es gibt noch keine echten Bestellungen:
+Keine Händleranfragen mehr auf der Seite (Jonahs Wunsch). Es gibt noch keine echten Bestellungen:
 alle Produkte stehen auf „ausverkauft“ oder „nicht-verfuegbar“, die PayPal-Kasse ist nur eine Demo.
 
 ## Hosting und Deployment
@@ -43,7 +43,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214d`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214e`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.
@@ -56,7 +56,7 @@ Schwarz-weiß, sehr modern, fast schwarzer Hintergrund. Farben als CSS-Variablen
 (`--bg #0c0c0d`, `--card #161618`, `--line #26262a`, `--text #f5f5f7`, `--muted #8e8e93`, `--dim #5c5c61`).
 Systemschrift, große enge Überschriften, abgerundete Karten, dezente Raster im Hero.
 Dynamisch: Einblenden beim Scrollen (`.rv`), Glow beim Hovern über Buttons und Karten, Lichtkegel auf Karten (`.spot`),
-Fortschrittsbalken oben und im Hintergrund helle Linien (`.snakes`, SVG), die nur waagerecht und senkrecht mit runden Ecken
+Fortschrittsbalken oben und im Hintergrund einfarbige helle Linien (`.snakes`, SVG, ein Pfad pro Linie, keine Abstufung), die nur waagerecht und senkrecht mit runden Ecken
 verlaufen und beim Scrollen wandern. Sie laufen auf einem 24-px-Raster nur durch freie Flächen (nie über Text, Bilder, Karten),
 ihre Strecke ist unsichtbar, pro Bild wird nur das kurze sichtbare Stück neu gezeichnet. Auf sehr schmalen Bildschirmen gibt es
 kaum freie Fläche, dort erscheinen meist keine Linien. Kein Laufband, kein Scroll-Hinweis. `prefers-reduced-motion` schaltet die Bewegung ab.

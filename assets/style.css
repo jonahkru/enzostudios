@@ -20,7 +20,6 @@ img{display:block;max-width:100%}
 /* ---------- Hintergrund: Linien, die beim Scrollen wandern ---------- */
 .snakes{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
 .snakes .snake{fill:none;stroke:#ecebf0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.snakes .head{stroke:#fff;stroke-width:1.8}
 .measuring .rv{transform:none!important;transition:none!important}
 
 /* ---------- Fortschrittsbalken ---------- */

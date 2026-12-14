@@ -363,7 +363,7 @@ function initSnakes() {
   document.body.prepend(svg);
   const G = 24;            // Rastergröße in px
   const PAD = 14;          // Abstand zu Inhalten
-  const FADE = [.07, .16, .32, .62];
+  const FADE = [.42]; // eine einfarbige Linie pro Schlange
   const BLOCK = "main h1, main h2, main h3, main p, main li, main a, main button, main label, main input, main select, main textarea, main img, main table, main svg, .eyebrow, .crumbs, .brand, .card, .service, .game, .panel, .cta, .form-card, .station, .enzo-photo, .founder-photo, .product-visual, .notice, .hint, .tag, .chip, .app-badge, .stores, .result-count, footer.site .wrap > *";
   let snakes = [], W = 0, H = 0;
 
