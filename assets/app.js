@@ -6,7 +6,7 @@ const CONTACT_EMAIL = "info@enzostudios.de";
 // Das Widerrufsformular sendet an dieses PHP-Skript. Auf GitHub Pages läuft kein PHP,
 // dann öffnet sich automatisch das E-Mail-Programm mit der fertigen Nachricht.
 const FORM_ENDPOINT = "api/senden.php";
-// Pflichtangaben nach der EU-Produktsicherheitsverordnung (GPSR) für Pokémon-Produkte.
+// Pflichtangaben nach der EU-Produktsicherheitsverordnung (GPSR) für die Produkte im Shop.
 // Vor dem Verkaufsstart von der Verpackung übernehmen. Leer = Block wird nicht angezeigt.
 const MANUFACTURER = {
   name: "",      // Hersteller laut Verpackung
@@ -64,7 +64,7 @@ function renderLayout() {
         <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="versand.html">Versand und Zahlung</a></div>
         <a class="withdraw-link" href="vertrag-widerrufen.html">Vertrag widerrufen</a>
       </div>
-      <p class="legal">Pokémon ist eine Marke von Nintendo, Creatures Inc. und GAME FREAK Inc. Enzo Studios steht in keiner Verbindung zu The Pokémon Company. Apple und App Store sind Marken von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC. Steam und das Steam-Logo sind Marken der Valve Corporation.</p>
+      <p class="legal">Apple und App Store sind Marken von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC. Steam und das Steam-Logo sind Marken der Valve Corporation.</p>
     </div></footer>
     <div class="overlay" id="overlay"></div>
     <aside class="drawer" id="drawer" aria-label="Warenkorb">

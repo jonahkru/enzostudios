@@ -6,6 +6,11 @@ Sprache der Website: Deutsch, Kunden werden gesiezt.
 
 ## Zweck
 
+**Stand Dezember 2026: Pokémon ist vorerst komplett von der Seite verschwunden (Jonahs Wunsch).** Shop und Startseite zeigen nur
+„Coming soon.“, `produkt.html` leitet auf `shop.html` um, `assets/produkte.js` wird nur noch von `admin.html` geladen,
+der Pokémon-Markenhinweis ist aus Fußzeile und Impressum entfernt. Für den Shop-Start: `produkt.html` aus dem Git-Verlauf
+(vor Commit „Pokémon vorerst entfernt“) zurückholen, `produkte.js` wieder einbinden und den Markenhinweis wieder einsetzen.
+
 Firmenauftritt (digitale Dienstleistungen: Websites, App-Design, Workflow-Optimierung, Automatisierung & KI,
 Marketing, Branding) plus Vorstellung der eigenen Spiele und ein Shop für Pokémon-Sammelkarten.
 Keine Händleranfragen mehr auf der Seite (Jonahs Wunsch). Es gibt noch keine echten Bestellungen:
@@ -46,7 +51,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214h`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214i`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.

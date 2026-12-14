@@ -387,6 +387,6 @@ footer.site a:hover{color:var(--text);text-shadow:0 0 12px rgba(255,255,255,.5)}
 
 /* ---------- Shop: Coming soon ---------- */
 .coming-soon{padding:40px 0 120px}
-.coming-title{font-size:clamp(48px,9vw,120px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin:6px 0 28px}
+.coming-title{font-size:clamp(48px,9vw,120px);font-weight:700;letter-spacing:-.05em;line-height:1.05;padding-bottom:.12em;margin:6px 0 16px}
 .coming-text{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:620px;margin:0}
 .coming-text a{color:var(--text);text-underline-offset:3px}
