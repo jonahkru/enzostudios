@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Enzo Studios</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5f5f7'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%230c0c0d'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="admin">
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero" style="padding:72px 0 40px">
+    <div class="wrap">
+      <div class="eyebrow">Admin</div>
+      <h1 style="margin-bottom:8px">Shop verwalten.</h1>
+      <p class="lead" id="adminLead">Nur für den Inhaber. Anmeldung mit einem GitHub-Zugangsschlüssel, der Schreibrechte auf das Website-Repo hat.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap">
+
+      <!-- Anmeldung -->
+      <div id="loginView" class="form-grid">
+        <form class="form-card" id="loginForm">
+          <h3>Anmelden</h3>
+          <div id="loginMsg"></div>
+          <div class="field"><label for="tokenInput">GitHub-Zugangsschlüssel (Fine-grained Token)</label>
+            <input class="input" id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></div>
+          <label class="check" style="margin-top:14px"><input type="checkbox" id="rememberToken"> Bis zum Schließen des Tabs angemeldet bleiben</label>
+          <div class="btn-row" style="margin-top:20px"><button class="btn btn-primary" type="submit">Anmelden <span class="arr">→</span></button></div>
+        </form>
+        <div class="panel">
+          <strong>So erstellen Sie den Schlüssel</strong>
+          <ul>
+            <li>GitHub öffnen: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+            <li>Repository access: Only select repositories, dann <code>jonahkru/enzostudios</code>.</li>
+            <li>Permissions: Contents auf Read and write.</li>
+            <li>Der Schlüssel bleibt nur in diesem Browser-Tab und wird nur an GitHub gesendet.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Verwaltung -->
+      <div id="adminView" hidden>
+        <div class="tabs">
+          <button class="chip active" data-tab="products">Produkte</button>
+          <button class="chip" data-tab="sets">Sets</button>
+          <span style="flex:1"></span>
+          <button class="btn btn-ghost btn-sm" id="allUnavailable">Alle auf „nicht verfügbar“</button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Abmelden</button>
+        </div>
+
+        <div id="tabProducts" class="admin-grid">
+          <div class="form-card" style="padding:16px">
+            <div class="search" style="margin-bottom:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input class="input" id="adminSearch" type="search" placeholder="Produkt suchen">
+            </div>
+            <button class="btn btn-primary btn-sm" id="addProduct" style="width:100%;margin-bottom:10px">+ Neues Produkt</button>
+            <div class="admin-list" id="adminList"></div>
+          </div>
+          <form class="form-card" id="productForm" autocomplete="off">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+              <h3 style="margin:0" id="formTitle">Produkt</h3>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" type="button" id="moveUp" title="Nach oben">↑</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="moveDown" title="Nach unten">↓</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="dupProduct">Duplizieren</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="delProduct">Entfernen</button>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field full"><label>Name</label><input class="input" name="name" required></div>
+              <div class="field"><label>ID (für die Adresse, nur a bis z, 0 bis 9 und Bindestrich)</label><input class="input" name="id" required pattern="[a-z0-9\-]+"></div>
+              <div class="field"><label>Set</label><select class="select square" name="set"></select></div>
+              <div class="field"><label>Preis in Euro</label><input class="input" name="price" type="number" step="0.01" min="0"></div>
+              <div class="field"><label>Status</label><select class="select square" name="status">
+                <option value="nicht-verfuegbar">Derzeit nicht verfügbar</option>
+                <option value="ausverkauft">Ausverkauft</option>
+                <option value="verfuegbar">Verfügbar</option></select></div>
+              <div class="field"><label>Erscheinung</label><input class="input" name="release" placeholder="z. B. 06.11.2026"></div>
+              <div class="field" style="display:flex;align-items:flex-end"><label class="check" style="margin-bottom:12px"><input type="checkbox" name="featured"> Auf der Startseite zeigen</label></div>
+              <div class="field full"><label>Kurzbeschreibung</label><input class="input" name="short"></div>
+              <div class="field full"><label>Inhalt (eine Zeile pro Punkt)</label><textarea class="input" name="contents" style="min-height:120px"></textarea></div>
+              <div class="field full"><label>Produktbild (Pfad oder Adresse)</label>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <input class="input" name="image" placeholder="img/produkte/name.jpg" style="flex:1;min-width:220px">
+                  <label class="btn btn-ghost btn-sm" style="cursor:pointer">Bild hochladen<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+                </div>
+                <p class="form-note" id="imageNote">Ohne Bild wird eine Platzhalter-Box gezeichnet. Nur Bilder verwenden, an denen Sie die Nutzungsrechte haben.</p>
+              </div>
+              <div class="field"><label>Platzhalter: Beschriftung</label><input class="input" name="boxLabel"></div>
+              <div class="field"><label>Platzhalter: Form und Farbe</label>
+                <div style="display:flex;gap:10px">
+                  <select class="select square" name="boxShape"><option value="">Box</option><option value="wide">Breit</option><option value="small">Klein</option><option value="tall">Hoch</option><option value="tin">Dose</option></select>
+                  <select class="select square" name="boxTone"><option value="light">Hell</option><option value="dark">Dunkel</option></select>
+                </div></div>
+            </div>
+            <div class="product-visual" id="adminPreview" style="margin-top:20px;border:1px solid var(--line);border-radius:18px"></div>
+          </form>
+        </div>
+
+        <div id="tabSets" hidden>
+          <div class="form-card">
+            <h3>Sets</h3>
+            <div class="list" id="setList"></div>
+            <button class="btn btn-ghost btn-sm" id="addSet" style="margin-top:14px">+ Neues Set</button>
+          </div>
+        </div>
+
+        <div class="sticky-bar">
+          <div id="publishState" class="muted small">Keine ungespeicherten Änderungen.</div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" id="discardBtn">Verwerfen</button>
+            <button class="btn btn-primary btn-sm" id="publishBtn" disabled>Veröffentlichen</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/produkte.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

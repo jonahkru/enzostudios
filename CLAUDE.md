@@ -25,31 +25,42 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 
 ## Struktur
 
-- `index.html` – Startseite (Hero, Leistungen, Spiele, Karten-Highlights `#featured[data-ids]`, Teaser „Wer wir sind“, Kontakt)
-- `sammelkarten.html` – alle Produkte mit Filtern (`#productGrid`, `[data-filter]`)
-- `produkt.html?p=<id>` – Produktdetailseite, wird aus `assets/produkte.js` befüllt
-- `spiele.html` – unoVenti (01.01.2027) und Obsidian Line (Tower Defense, 01.03.2027), App-Symbole, Store-Buttons mit Coming-soon-Overlay
-- `ueber-uns.html` – „Wer wir sind“: Leistungen, Arbeitsweise, Gründer, Laufbahn, Enzo
+- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Laufband, Digitallösungen, Development, Shop-Highlights `#featured`, Teaser „Wer wir sind“, Kontakt)
+- `digitalloesungen.html`: Leistungen im Detail und Arbeitsweise
+- `development.html`: unoVenti (Roguelike-Blackjack, 01.01.2027) und Obsidian Line (Tower Defense mit TCG-Charakter, 01.03.2027), Store-Buttons mit Coming-soon-Overlay
+- `shop.html`: alle Produkte mit Suche, Set-Filtern, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“
+- `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
+- `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
+- `kontakt.html`: Kontaktformular. Ohne `CONTACT_ENDPOINT` in `assets/app.js` öffnet es das E-Mail-Programm mit fertiger Nachricht.
+- `konto.html`: Profil, Merkliste, Vormerkungen. Wird nur im Browser gespeichert (Local Storage), keine echten Konten.
+- `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
+  nur GitHub-Nutzer `jonahkru`. Schreibt `assets/produkte.js` und hochgeladene Bilder (`img/produkte/`) per GitHub-API direkt auf `main`.
+- `spiele.html`, `sammelkarten.html`: nur Weiterleitungen auf die neuen Seiten
 - `impressum.html`, `datenschutz.html`
-- `assets/style.css` – gemeinsames Design, `assets/app.js` – Kopf/Fuß, Produktkarten, Warenkorb, Overlays
-- `assets/produkte.js` – Produktdaten (`SETS`, `PRODUCTS`)
-- `img/` – Logo `splash_screen.png` (per CSS-Crop in `.brand` zugeschnitten), unoVenti-Symbol `Design ohne Titel 17.png`,
-  `obsidian-line-icon.svg`, `obsidian-line.svg` (altes Cover, derzeit ungenutzt), `jonah-krueger-raw.jpg`
-- `robots.txt` und `<meta name="robots" content="noindex, nofollow">` – Seite soll bis zum echten Start nicht in Suchmaschinen
+- `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
+- `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
+- `img/`: Logo `splash_screen.png` (per CSS-Crop in `.brand`), unoVenti-Symbol `Design ohne Titel 17.png`, `obsidian-line-icon.svg`,
+  `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
+- `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.
-`<body data-page="home|karten|spiele|about">` markiert den aktiven Menüpunkt.
+`<body data-page="home|digital|dev|shop|about|kontakt|konto|admin">` markiert den aktiven Menüpunkt.
+Menü links neben dem Logo, kein Punkt „Start“ (Klick aufs Logo führt zur Startseite).
 
 ## Design
 
 Schwarz-weiß, sehr modern, fast schwarzer Hintergrund. Farben als CSS-Variablen in `:root`
 (`--bg #0c0c0d`, `--card #161618`, `--line #26262a`, `--text #f5f5f7`, `--muted #8e8e93`, `--dim #5c5c61`).
 Systemschrift, große enge Überschriften, abgerundete Karten, dezente Raster im Hero.
+Dynamisch: Einblenden beim Scrollen (`.rv`), Glow beim Hovern über Buttons und Karten, Lichtkegel auf Karten (`.spot`),
+Fortschrittsbalken oben, Laufband auf der Startseite und im Hintergrund helle Linien (`.snakes`, SVG), die nur waagerecht
+und senkrecht mit runden Ecken verlaufen und beim Scrollen wandern. `prefers-reduced-motion` schaltet die Bewegung ab.
 App-Symbole wie im App Store: quadratisch, `border-radius: 22.37%` (`.app-icon`).
 
 ## Produkte pflegen (`assets/produkte.js`)
 
-Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta-Herrschaft), `name`, `price`, `status`, `release`, `short`, `contents[]`, `box`.
+Am besten über `admin.html`. Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta-Herrschaft), `name`, `price`, `status`, `featured` (Startseite), `release`, `image`, `short`, `contents[]`, `box`.
+- Derzeit stehen alle Produkte auf `"nicht-verfuegbar"`. Preise werden nur bei `"verfuegbar"` angezeigt, die Sortierung nach Preis nutzt sie trotzdem.
 - `status`: `"ausverkauft"` | `"nicht-verfuegbar"` | `"verfuegbar"`. Bei den ersten beiden erscheint ein Stempel und der Kauf-Button ist gesperrt.
 - `image`: optional, Pfad zu einem eigenen Foto (z. B. `img/produkte/ttb-30.jpg`). Ohne Foto wird eine graue Platzhalter-Box gezeichnet.
 - Die Preise sind grob geschätzt und müssen noch geprüft werden.
@@ -62,10 +73,15 @@ Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta-Herrschaft), `name`, `price`,
 - Die Demo-Kasse muss als Demo gekennzeichnet bleiben, solange keine echten Bestellungen möglich sind.
 - Kein Arbeitgebername für die aktuelle Festanstellung auf der Seite, außer Jonah wünscht es ausdrücklich.
 - Keine erfundenen Kundennamen, Bewertungen oder Zahlen.
+- Keine Gedankenstriche (– oder —) in Texten der Website. Bindestriche in Wörtern (E-Mail, Top-Trainer-Box) sind in Ordnung.
+- Keine Laufbahn, keine Firmennamen und keine Jobbezeichnungen von Jonah auf der Seite. Kein LinkedIn-Button.
+- „Eigene Produkte“ nicht im Slogan oder im Text darunter.
 
 ## Offene Punkte
 
-- Foto von Enzo in `ueber-uns.html` einsetzen (`#enzoPhoto`, Platzhalter „Enzo“), falls noch nicht geschehen.
+- Produktbilder: Jonah möchte Bilder von Cardmarket. Vorher klären, ob die Nutzungsrechte vorliegen (Regel oben).
+- Kontaktformular: für direktes Senden ohne E-Mail-Programm einen Formulardienst einrichten und `CONTACT_ENDPOINT` setzen, Datenschutz ergänzen.
+- Echte Kundenkonten bräuchten ein Backend (z. B. Supabase oder Firebase).
 - `img/jonah-krueger-raw.jpg` ist ein Bildschirmfoto (1054×621), das eigentliche Foto ist der linke Bereich 621×621.
   Sauber quadratisch zuschneiden, als `img/jonah-krueger.jpg` speichern und den CSS-Crop in `.founder-photo img` entfernen.
 - Eigene Produktfotos einbauen, Preise prüfen.
