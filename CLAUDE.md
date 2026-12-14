@@ -31,19 +31,23 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `shop.html`: nur großer Titel „Shop“, darunter Suche, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“ (keine Set-Buttons)
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
-- `kontakt.html`: kein Formular. Kurzer Text zum Angebot, große E-Mail-Adresse und Button „Jetzt kontaktieren“ (mailto). `initContact()` in `app.js` greift nur, falls wieder ein `#contactForm` eingebaut wird.
-- `konto.html`: Profil, Merkliste, Vormerkungen. Wird nur im Browser gespeichert (Local Storage), keine echten Konten.
+- `kontakt.html`: ein Satz, große E-Mail-Adresse, Button „Jetzt kontaktieren“ (mailto) und darunter ein kleines Formular (`#formular`).
+  Das Formular ist rechtlich nötig (zweiter schneller Kontaktweg neben E-Mail, EuGH C-298/07), nicht entfernen.
+- `agb.html`, `widerruf.html` (Belehrung + Muster-Formular), `versand.html`, `vertrag-widerrufen.html` (Widerrufsfunktion nach § 356a BGB, Pflicht seit 19.06.2026)
+- `api/senden.php`: verschickt Kontaktanfragen und Widerrufe (inkl. Eingangsbestätigung an den Kunden). Läuft erst nach dem Umzug auf
+  PHP-Webspace; auf GitHub Pages fallen beide Formulare automatisch auf das E-Mail-Programm zurück (`initForms()` in `app.js`).
+- `konto.html`: nur Weiterleitung zur Startseite. Profilbereich, Merkliste und Vormerken wurden auf Jonahs Wunsch entfernt.
 - `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
   nur GitHub-Nutzer `jonahkru`. Schreibt `assets/produkte.js` und hochgeladene Bilder (`img/produkte/`) per GitHub-API direkt auf `main`.
 - `spiele.html`, `sammelkarten.html`: nur Weiterleitungen auf die neuen Seiten
-- `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`)
+- `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt alle Rechtstexte und „Vertrag widerrufen“.
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
 - `img/`: Logo `splash_screen.png` (per CSS-Crop in `.brand`), unoVenti-Symbol `Design ohne Titel 17.png`, `obsidian-line-icon.svg`,
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214e`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214f`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.
@@ -75,9 +79,12 @@ Am besten über `admin.html`. Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta
 ## Regeln
 
 - Keine offiziellen Pokémon-, Nintendo- oder Händler-Produktbilder einbauen. Nur eigene Fotos oder Bildmaterial mit Nutzungsrecht (z. B. vom Großhändler).
-- Store-Buttons nur mit den offiziellen Badge-Dateien von Apple, Google und Steam (werden direkt von deren Servern geladen).
+- Store-Buttons nur mit den offiziellen Badge-Dateien von Apple, Google und Steam. Sie liegen lokal in `img/stores/` (kein Laden von fremden Servern, Datenschutz).
 - Impressum ohne Telefonnummer.
 - Die Demo-Kasse muss als Demo gekennzeichnet bleiben, solange keine echten Bestellungen möglich sind.
+- Kasse: Button heißt „Zahlungspflichtig bestellen“, darüber Produkte, Versand, Gesamtpreis, Lieferzeit, Zahlart und Links zu AGB, Widerruf, Datenschutz.
+  Versandkosten (`SHIPPING`) und Lieferzeit (`DELIVERY`) in `app.js` müssen zu `versand.html` und den AGB passen.
+- Keine Produktbilder von Amazon, Kaufland, Cardmarket oder anderen Händlern, auch nicht als Screenshot.
 - Kein Arbeitgebername für die aktuelle Festanstellung auf der Seite, außer Jonah wünscht es ausdrücklich.
 - Keine erfundenen Kundennamen, Bewertungen oder Zahlen.
 - Keine Gedankenstriche (– oder —) in Texten der Website. Bindestriche in Wörtern (E-Mail, Top-Trainer-Box) sind in Ordnung.
@@ -86,8 +93,16 @@ Am besten über `admin.html`. Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta
 
 ## Offene Punkte
 
-- Produktbilder: Jonah möchte Bilder von Cardmarket. Cardmarket blockiert automatische Zugriffe (Cloudflare-Prüfung), Bilder also selbst speichern und im Admin hochladen. Nutzungsrechte klären (Regel oben).
-- Echte Kundenkonten bräuchten ein Backend (z. B. Supabase oder Firebase).
+Vor dem ersten echten Verkauf:
+- `MANUFACTURER` in `app.js` mit den Herstellerangaben und Warnhinweisen von der Verpackung füllen (GPSR, Pflicht).
+- Registrierung im Verpackungsregister LUCID (Verpackungsgesetz) und Gewerbeanmeldung prüfen.
+- Nach dem Umzug: Abschnitt „Hosting“ in `datenschutz.html` auf den neuen Hoster ändern, AV-Vertrag mit ihm schließen,
+  `api/senden.php` testen, Mailserver des Hosters in den SPF-Eintrag aufnehmen.
+- Echten Shop/PayPal anbinden: Bestellbestätigung per E-Mail mit Vertragstext, AGB und Widerrufsbelehrung, Bestellnummer, Link „Vertrag widerrufen“.
+- Versanddienstleister festlegen; Lieferzeit 1 bis 3 Werktage und Versand 4,95 € bestätigen.
+- Alle Rechtstexte einmal von einem Anwalt oder Händlerbund/IT-Recht Kanzlei prüfen lassen (Texte wurden von Claude erstellt).
+
+- Produktbilder: nur eigene Fotos oder Bilder mit Nutzungsrecht (z. B. vom Großhändler), im Admin hochladen.
 - `img/jonah-krueger-raw.jpg` ist ein Bildschirmfoto (1054×621), das eigentliche Foto ist der linke Bereich 621×621.
   Sauber quadratisch zuschneiden, als `img/jonah-krueger.jpg` speichern und den CSS-Crop in `.founder-photo img` entfernen.
 - Eigene Produktfotos einbauen, Preise prüfen.

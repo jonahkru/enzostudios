@@ -1,10 +1,20 @@
 // Enzo Studios · gemeinsame Funktionen für alle Seiten
 
-const SHIPPING = 4.95;
+const SHIPPING = 4.95;               // muss zu versand.html passen
+const DELIVERY = "1 bis 3 Werktage"; // Lieferzeit, muss zu versand.html passen
 const CONTACT_EMAIL = "info@enzostudios.de";
-// Optional: Adresse eines Formulardienstes (z. B. Web3Forms oder Formspree).
-// Leer = das Kontaktformular öffnet das E-Mail-Programm mit der fertigen Nachricht.
-const CONTACT_ENDPOINT = "";
+// Formulare (Kontakt, Widerruf) senden an dieses PHP-Skript. Auf GitHub Pages läuft kein PHP,
+// dann öffnet sich automatisch das E-Mail-Programm mit der fertigen Nachricht.
+const FORM_ENDPOINT = "api/senden.php";
+// Pflichtangaben nach der EU-Produktsicherheitsverordnung (GPSR) für Pokémon-Produkte.
+// Vor dem Verkaufsstart von der Verpackung übernehmen. Leer = Block wird nicht angezeigt.
+const MANUFACTURER = {
+  name: "",      // Hersteller laut Verpackung
+  address: "",   // Postanschrift des Herstellers
+  contact: "",   // E-Mail oder Website des Herstellers
+  euPerson: "",  // verantwortliche Person in der EU (Name und Anschrift), falls Hersteller außerhalb der EU
+  warnings: ""   // Sicherheits- und Altershinweise laut Verpackung
+};
 
 const euro = n => Number(n || 0).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
 const $ = id => document.getElementById(id);
@@ -39,7 +49,6 @@ function renderLayout() {
         ${link("kontakt.html", "Kontakt", "kontakt")}
       </nav>
       <div class="nav-right">
-        <a class="account-btn${page === "konto" ? " active" : ""}" href="konto.html" aria-label="Mein Profil">${ICON.user}<span class="label">Profil</span></a>
         <button class="cart-btn" id="cartBtn" aria-label="Warenkorb öffnen">${ICON.bag}<span class="cart-count" id="cartCount">0</span></button>
         <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false">☰</button>
       </div>
@@ -49,7 +58,11 @@ function renderLayout() {
     <footer class="site"><div class="wrap">
       <div class="foot">
         <div>© ${new Date().getFullYear()} Enzo Studios · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div>
-        <div><a href="digitalloesungen.html">Digitallösungen</a> · <a href="development.html">Development</a> · <a href="shop.html">Shop</a> · <a href="ueber-uns.html">Wer wir sind</a> · <a href="kontakt.html">Kontakt</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
+        <div><a href="digitalloesungen.html">Digitallösungen</a> · <a href="development.html">Development</a> · <a href="shop.html">Shop</a> · <a href="ueber-uns.html">Wer wir sind</a> · <a href="kontakt.html">Kontakt</a></div>
+      </div>
+      <div class="foot foot-legal">
+        <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="versand.html">Versand und Zahlung</a></div>
+        <a class="withdraw-link" href="vertrag-widerrufen.html">Vertrag widerrufen</a>
       </div>
       <p class="legal">Pokémon ist eine Marke von Nintendo, Creatures Inc. und GAME FREAK Inc. Enzo Studios steht in keiner Verbindung zu The Pokémon Company. Apple und App Store sind Marken von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC. Steam und das Steam-Logo sind Marken der Valve Corporation.</p>
     </div></footer>
@@ -59,7 +72,7 @@ function renderLayout() {
       <div class="drawer-items" id="drawerItems"></div>
       <div class="drawer-foot">
         <div class="sum"><span>Zwischensumme</span><span id="subtotal">0,00 €</span></div>
-        <div class="muted small">zzgl. Versand · keine USt. gem. § 19 UStG</div>
+        <div class="muted small">zzgl. <a href="versand.html">Versand</a> · keine USt. gem. § 19 UStG</div>
         <button class="btn btn-primary" id="checkoutBtn" style="width:100%;margin-top:16px">Zur Kasse</button>
       </div>
     </aside>
@@ -86,7 +99,7 @@ function productCard(p) {
       <span class="set">${esc(setOf(p).name)}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.short)}</p>
-      <div class="price-row">${isAvailable(p) ? `<span class="price">${euro(p.price)}</span>` : `<span class="more">Details ansehen →</span>`}<span class="state">${isAvailable(p) ? "Verfügbar" : p.status === "ausverkauft" ? "Ausverkauft" : "Nicht verfügbar"}</span></div>
+      <div class="price-row">${isAvailable(p) ? `<span class="price">${euro(p.price)}<small class="ship-note">zzgl. Versand</small></span>` : `<span class="more">Details ansehen →</span>`}<span class="state">${isAvailable(p) ? "Verfügbar" : p.status === "ausverkauft" ? "Ausverkauft" : "Nicht verfügbar"}</span></div>
     </div>
   </a>`;
 }
@@ -144,7 +157,6 @@ function initProductPage() {
   const set = setOf(p);
   document.title = `${p.name} · ${set.name} · Enzo Studios`;
   const available = isAvailable(p);
-  const notify = store.get("enzo-notify", []), wish = store.get("enzo-wish", []);
   el.innerHTML = `
     <div class="crumbs"><a href="shop.html">Shop</a> / <a href="shop.html?set=${encodeURIComponent(p.set)}">${esc(set.name)}</a></div>
     <div class="pd">
@@ -152,12 +164,10 @@ function initProductPage() {
       <div class="rv">
         <div class="eyebrow">${esc(set.full)}</div>
         <h1>${esc(p.name)}</h1>
-        ${available ? `<div class="price">${euro(p.price)}</div><div class="tax">Keine USt. gem. § 19 UStG · zzgl. Versand</div>` : ""}
+        ${available ? `<div class="price">${euro(p.price)}</div><div class="tax">Endpreis, keine USt. gem. § 19 UStG, zzgl. <a href="versand.html">Versandkosten</a> (${euro(SHIPPING)})<br>Lieferzeit: ${DELIVERY} nach Zahlungseingang, Versand nur innerhalb Deutschlands</div>` : ""}
         <div class="status-line"><span class="status-dot"></span>${STATUS[p.status] || ""}</div>
         <div class="btn-row">
           <button class="btn btn-primary" ${available ? `data-add="${esc(p.id)}"` : "disabled"}>${available ? "In den Warenkorb" : STATUS[p.status]}</button>
-          ${available ? "" : `<button class="btn btn-ghost${notify.includes(p.id) ? " on" : ""}" id="notifyBtn">${notify.includes(p.id) ? "Wird vorgemerkt ✓" : "Vormerken"}</button>`}
-          <button class="btn btn-ghost${wish.includes(p.id) ? " on" : ""}" id="wishBtn">${wish.includes(p.id) ? "Auf der Merkliste ✓" : "Auf die Merkliste"}</button>
           <a class="btn btn-ghost" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Anfrage: " + p.name + " (" + set.name + ")")}">Anfragen</a>
         </div>
         <h2>Inhalt</h2>
@@ -170,20 +180,14 @@ function initProductPage() {
           <tr><td>Zustand</td><td>Neu, original verschweißt</td></tr>
           <tr><td>Zahlung</td><td>PayPal</td></tr>
         </table>
+        ${MANUFACTURER.name ? `<h2>Produktsicherheit</h2>
+        <table>
+          <tr><td>Hersteller</td><td>${esc(MANUFACTURER.name)}<br>${esc(MANUFACTURER.address)}${MANUFACTURER.contact ? `<br>${esc(MANUFACTURER.contact)}` : ""}</td></tr>
+          ${MANUFACTURER.euPerson ? `<tr><td>Verantwortlich in der EU</td><td>${esc(MANUFACTURER.euPerson)}</td></tr>` : ""}
+          ${MANUFACTURER.warnings ? `<tr><td>Hinweise</td><td>${esc(MANUFACTURER.warnings)}</td></tr>` : ""}
+        </table>` : ""}
       </div>
     </div>`;
-  const toggle = (key, btnId, on, off) => {
-    const b = $(btnId); if (!b) return;
-    b.onclick = () => {
-      let l = store.get(key, []);
-      l = l.includes(p.id) ? l.filter(x => x !== p.id) : [...l, p.id];
-      store.set(key, l);
-      const active = l.includes(p.id);
-      b.classList.toggle("on", active); b.textContent = active ? on : off;
-    };
-  };
-  toggle("enzo-notify", "notifyBtn", "Wird vorgemerkt ✓", "Vormerken");
-  toggle("enzo-wish", "wishBtn", "Auf der Merkliste ✓", "Auf die Merkliste");
   const more = $("moreProducts");
   if (more) renderGrid(more, PRODUCTS.filter(x => x.set === p.set && x.id !== p.id).slice(0, 4));
   reveal(el.querySelectorAll(".rv"));
@@ -199,72 +203,35 @@ function initGames() {
   document.querySelectorAll(".soon").forEach(s => s.addEventListener("click", e => { if (e.target === s) s.classList.remove("open"); }));
 }
 
-// ---------- Kontaktformular ----------
-function initContact() {
-  const f = $("contactForm");
-  if (!f) return;
-  const prof = store.get("enzo-profile", {});
-  ["name", "email", "company"].forEach(k => { if (prof[k] && f.elements[k]) f.elements[k].value = prof[k]; });
-  const params = new URLSearchParams(location.search);
-  if (params.get("thema") && f.elements.topic) f.elements.topic.value = params.get("thema");
-  const pid = params.get("produkt");
-  const prod = pid && typeof PRODUCTS !== "undefined" && PRODUCTS.find(p => p.id === pid);
-  if (prod) f.elements.message.value = `Anfrage zu: ${prod.name} (${setOf(prod).name})\n\n`;
-  const out = $("contactResult");
-  f.onsubmit = async e => {
-    e.preventDefault();
-    if (!f.reportValidity()) return;
-    const d = Object.fromEntries(new FormData(f));
-    const topic = f.elements.topic.selectedOptions[0].textContent;
-    const subject = `Anfrage über die Website: ${topic}`;
-    const body = `Name: ${d.name}\nE-Mail: ${d.email}\n${d.company ? "Unternehmen: " + d.company + "\n" : ""}Thema: ${topic}\n\n${d.message}`;
-    if (CONTACT_ENDPOINT) {
+// ---------- Formulare: Kontakt und Widerruf ----------
+function initForms() {
+  document.querySelectorAll("#contactForm, #withdrawForm").forEach(f => {
+    const kind = f.dataset.kind || "kontakt";
+    const out = f.querySelector("[role=status]");
+    const show = (cls, html) => { out.className = "notice " + cls; out.innerHTML = html; out.scrollIntoView({ block: "nearest" }); };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const d = Object.fromEntries(new FormData(f));
+      const btn = f.querySelector("button[type=submit]");
+      btn.disabled = true;
       try {
-        const r = await fetch(CONTACT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...d, subject }) });
-        if (!r.ok) throw new Error(r.status);
-        out.className = "notice ok"; out.innerHTML = "<strong>Danke für Ihre Nachricht.</strong> Wir melden uns so schnell wie möglich bei Ihnen.";
-        f.reset();
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...d, kind }) });
+        const j = await r.json();
+        if (!j || typeof j.ok !== "boolean") throw new Error("kein Skript");
+        if (j.ok) { show("ok", `<strong>${esc(j.message || "Gesendet.")}</strong>`); f.reset(); }
+        else show("err", esc(j.message || `Das Senden hat nicht geklappt. Bitte schreiben Sie uns an ${CONTACT_EMAIL}.`));
       } catch (err) {
-        out.className = "notice err"; out.textContent = `Das Senden hat nicht geklappt. Bitte schreiben Sie uns direkt an ${CONTACT_EMAIL}.`;
-      }
-      return;
-    }
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    out.className = "notice ok";
-    out.innerHTML = `<strong>Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht.</strong> Bitte dort nur noch auf Senden klicken. Falls sich nichts öffnet, schreiben Sie uns an <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
-  };
-}
-
-// ---------- Profil (wird nur im Browser gespeichert) ----------
-function initProfile() {
-  const f = $("profileForm");
-  if (!f) return;
-  const prof = store.get("enzo-profile", {});
-  Object.entries(prof).forEach(([k, v]) => { if (f.elements[k]) f.elements[k].value = v; });
-  const greet = () => { $("profileHello").textContent = prof.name ? `Hallo, ${prof.name.split(" ")[0]}.` : "Ihr Profil."; };
-  greet();
-  f.onsubmit = e => {
-    e.preventDefault();
-    Object.assign(prof, Object.fromEntries(new FormData(f)));
-    store.set("enzo-profile", prof); greet();
-    const n = $("profileSaved"); n.hidden = false; setTimeout(() => n.hidden = true, 2600);
-  };
-  $("profileDelete").onclick = () => {
-    if (!confirm("Profil, Merkliste und Vormerkungen in diesem Browser löschen?")) return;
-    ["enzo-profile", "enzo-wish", "enzo-notify"].forEach(k => localStorage.removeItem(k));
-    location.reload();
-  };
-  const list = (key, el, empty) => {
-    const render = () => {
-      const ids = store.get(key, []);
-      const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-      $(el).innerHTML = items.length ? items.map(p => `<div class="list-row"><div><a class="t" href="produkt.html?p=${encodeURIComponent(p.id)}" style="text-decoration:none">${esc(p.name)}</a><div class="s">${esc(setOf(p).name)} · ${STATUS[p.status] || ""}</div></div><div class="acts"><button class="btn btn-ghost btn-sm" data-rm="${esc(p.id)}">Entfernen</button></div></div>`).join("") : `<p class="muted" style="margin:0">${empty}</p>`;
-      $(el).querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { store.set(key, store.get(key, []).filter(x => x !== b.dataset.rm)); render(); });
+        // Kein Mailskript erreichbar (z. B. auf GitHub Pages): E-Mail-Programm mit fertiger Nachricht öffnen
+        const subject = kind === "widerruf" ? `Widerruf: Bestellung ${d.order}` : `Kontaktanfrage von ${d.name}`;
+        const body = kind === "widerruf"
+          ? `Hiermit widerrufe ich den Vertrag über die folgende Bestellung.\n\nName: ${d.name}\nE-Mail: ${d.email}\nBestellnummer: ${d.order}\n${d.date ? "Bestellt am: " + d.date + "\n" : ""}Artikel: ${d.message || "gesamte Bestellung"}`
+          : `Name: ${d.name}\nE-Mail: ${d.email}\n\n${d.message}`;
+        location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show("ok", `<strong>Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht.</strong> Bitte dort nur noch auf Senden klicken. Falls sich nichts öffnet, schreiben Sie uns an <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`);
+      } finally { btn.disabled = false; }
     };
-    render();
-  };
-  list("enzo-wish", "wishList", "Noch nichts gemerkt. Im Shop können Sie Produkte auf Ihre Merkliste setzen.");
-  list("enzo-notify", "notifyList", "Keine Vormerkungen. Bei nicht verfügbaren Produkten können Sie „Vormerken“ wählen.");
+  });
 }
 
 // ---------- Warenkorb und Kasse ----------
@@ -295,9 +262,14 @@ function openCheckout() {
     <div class="hint"><strong>Demo:</strong> Hier wird nichts bestellt und kein Geld abgebucht.</div>
     ${list.map(i => `<div class="summary-line"><span>${i.qty} × ${esc(i.name)}</span><span>${euro(i.price * i.qty)}</span></div>`).join("")}
     <div class="summary-line"><span>Versand</span><span>${euro(SHIPPING)}</span></div>
-    <div class="summary-line total"><span>Gesamt</span><span>${euro(total)}</span></div>
-    <div class="muted small">Keine USt. gem. § 19 UStG</div>
-    <button class="btn btn-primary" id="demoPay" style="width:100%;margin-top:18px">Mit PayPal bezahlen (Demo)</button>`;
+    <div class="summary-line total"><span>Gesamtpreis</span><span>${euro(total)}</span></div>
+    <div class="muted small">Endpreis, keine USt. gem. § 19 UStG</div>
+    <div class="checkout-facts">
+      <div><span>Lieferung</span><span>Deutschland, ${DELIVERY} nach Zahlungseingang</span></div>
+      <div><span>Zahlung</span><span>PayPal</span></div>
+    </div>
+    <p class="muted small" style="margin:14px 0 0">Es gelten unsere <a href="agb.html" target="_blank">AGB</a>. Informationen zu Ihrem Widerrufsrecht finden Sie in der <a href="widerruf.html" target="_blank">Widerrufsbelehrung</a>, zum Umgang mit Ihren Daten in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</p>
+    <button class="btn btn-primary" id="demoPay" style="width:100%;margin-top:18px">Zahlungspflichtig bestellen (Demo)</button>`;
   $("checkout").classList.add("open");
   $("overlay").classList.add("open");
   $("demoPay").onclick = () => {
@@ -597,8 +569,7 @@ function initScrollEffects() {
   initReveal();
   if (typeof PRODUCTS !== "undefined") { initShopPage(); initFeatured(); initProductPage(); }
   initGames();
-  initContact();
-  if (typeof PRODUCTS !== "undefined") initProfile();
+  initForms();
   initCart();
   initSnakes();
   initSmoothScroll();
