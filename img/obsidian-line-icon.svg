@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+<defs>
+<linearGradient id="oi-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1e22"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<linearGradient id="oi-tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6e6e73"/></linearGradient>
+<radialGradient id="oi-glow" cx=".5" cy=".36" r=".46"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<pattern id="oi-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/></pattern>
+</defs>
+<rect width="1024" height="1024" fill="url(#oi-bg)"/>
+<rect width="1024" height="1024" fill="url(#oi-grid)"/>
+<rect width="1024" height="1024" fill="url(#oi-glow)"/>
+<path d="M-60 300 H330 V780 H694 V300 H1084" fill="none" stroke="#2c2c31" stroke-width="130" stroke-linejoin="round"/>
+<path d="M-60 300 H330 V780 H694 V300 H1084" fill="none" stroke="#f5f5f7" stroke-opacity=".45" stroke-width="5" stroke-dasharray="22 26"/>
+<g fill="#f5f5f7"><circle cx="110" cy="300" r="26"/><circle cx="220" cy="300" r="19" opacity=".65"/><circle cx="330" cy="430" r="14" opacity=".35"/></g>
+<line x1="512" y1="268" x2="132" y2="300" stroke="#f5f5f7" stroke-width="6" stroke-opacity=".7"/>
+<polygon points="438,690 586,690 566,340 458,340" fill="url(#oi-tw)"/>
+<polygon points="410,340 614,340 584,270 440,270" fill="#f5f5f7"/>
+<rect x="497" y="170" width="30" height="104" rx="6" fill="#f5f5f7"/>
+<rect x="420" y="690" width="184" height="34" rx="8" fill="#d1d1d6"/>
+</svg>
