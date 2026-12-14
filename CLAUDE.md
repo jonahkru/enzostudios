@@ -25,7 +25,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 
 ## Struktur
 
-- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, Shop-Bereich mit „Coming soon.“ (`#featured` für den Start wieder einbauen), Teaser „Wer wir sind“, Kontakt)
+- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, Shop-Bereich mit „Coming soon.“ (`#featured` für den Start wieder einbauen), Kontakt; kein Teaser „Wer wir sind“)
 - `digitalloesungen.html`: Leistungen im Detail und Arbeitsweise
 - `development.html`: unoVenti (Roguelike-Blackjack, 01.01.2027) und Obsidian Line (Tower Defense mit TCG-Charakter, 01.03.2027), Store-Buttons mit Coming-soon-Overlay
 - `shop.html`: derzeit nur großer Titel „Shop“ und „Coming soon.“ (keine Produkte, keine Suche). Für den Start Suche, Sortierung und `#productGrid` wieder einbauen (`initShopPage()` in `app.js` ist noch da, siehe Git-Verlauf).
