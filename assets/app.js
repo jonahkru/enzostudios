@@ -158,7 +158,7 @@ function initProductPage() {
           <button class="btn btn-primary" ${available ? `data-add="${esc(p.id)}"` : "disabled"}>${available ? "In den Warenkorb" : STATUS[p.status]}</button>
           ${available ? "" : `<button class="btn btn-ghost${notify.includes(p.id) ? " on" : ""}" id="notifyBtn">${notify.includes(p.id) ? "Wird vorgemerkt ✓" : "Vormerken"}</button>`}
           <button class="btn btn-ghost${wish.includes(p.id) ? " on" : ""}" id="wishBtn">${wish.includes(p.id) ? "Auf der Merkliste ✓" : "Auf die Merkliste"}</button>
-          <a class="btn btn-ghost" href="kontakt.html?thema=shop&produkt=${encodeURIComponent(p.id)}">Anfragen</a>
+          <a class="btn btn-ghost" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Anfrage: " + p.name + " (" + set.name + ")")}">Anfragen</a>
         </div>
         <h2>Inhalt</h2>
         <ul class="contents">${(p.contents || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
