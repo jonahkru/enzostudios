@@ -12,7 +12,6 @@ function renderLayout() {
   const link = (href, label, key) => `<a href="${href}"${page === key ? ' class="active"' : ""}>${label}</a>`;
   const head = $("site-header");
   if (head) head.outerHTML = `
-    <div class="preview-banner"><strong>VORSCHAU</strong>Es sind noch keine echten Bestellungen möglich. Inhalte und Preise sind vorläufig.</div>
     <header class="site"><div class="wrap nav">
       <a class="logo" href="./" aria-label="Enzo Studios Startseite"><span class="brand"><img src="img/splash_screen.png" alt="Enzo Studios"></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
