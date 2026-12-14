@@ -100,7 +100,7 @@ function initShopPage() {
   const grid = $("productGrid");
   if (!grid) return;
   const chipsEl = $("setChips");
-  chipsEl.innerHTML = `<button class="chip" data-filter="alle">Alle</button>` +
+  if (chipsEl) chipsEl.innerHTML = `<button class="chip" data-filter="alle">Alle</button>` +
     Object.entries(SETS).map(([k, s]) => `<button class="chip" data-filter="${esc(k)}">${esc(s.name)}</button>`).join("");
   const params = new URLSearchParams(location.search);
   const state = { set: SETS[params.get("set")] ? params.get("set") : "alle", q: params.get("q") || "", sort: "empfohlen", onlyAvailable: false };
@@ -108,7 +108,7 @@ function initShopPage() {
   q.value = state.q;
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const apply = () => {
-    chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === state.set));
+    if (chipsEl) chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === state.set));
     const words = norm(state.q).split(/\s+/).filter(Boolean);
     let list = PRODUCTS.filter(p =>
       (state.set === "alle" || p.set === state.set) &&
@@ -120,7 +120,7 @@ function initShopPage() {
     $("resultCount").textContent = `${list.length} ${list.length === 1 ? "Produkt" : "Produkte"}`;
     renderGrid(grid, list);
   };
-  chipsEl.onclick = e => { const c = e.target.closest("[data-filter]"); if (c) { state.set = c.dataset.filter; apply(); } };
+  if (chipsEl) chipsEl.onclick = e => { const c = e.target.closest("[data-filter]"); if (c) { state.set = c.dataset.filter; apply(); } };
   q.oninput = () => { state.q = q.value; apply(); };
   sort.onchange = () => { state.sort = sort.value; apply(); };
   avail.onchange = () => { state.onlyAvailable = avail.checked; apply(); };
@@ -344,35 +344,83 @@ function reveal(nodes, stagger) {
 
 function initReveal() {
   document.querySelectorAll("main section").forEach(sec => {
-    reveal(sec.querySelectorAll(":scope .wrap > .eyebrow, :scope .wrap > h1, :scope .wrap > h2, :scope .wrap > .lead, :scope .wrap > .section-intro, .section-head, .chips, .shop-tools, .cta, .founder, .form-card, .panel, .split > div:not(.enzo-photo), .services"));
-    reveal(sec.querySelectorAll(".game, .tl, .station"), true);
+    reveal(sec.querySelectorAll(":scope .wrap > .eyebrow, :scope .wrap > h1, :scope .wrap > h2, :scope .wrap > .lead, :scope .wrap > .section-intro, .section-head, .chips, .shop-tools, .cta, .founder, .form-card, .panel, .split > div:not(.enzo-photo)"));
+    reveal(sec.querySelectorAll(".service, .game, .tl, .station"), true);
     sec.querySelectorAll(".enzo-photo").forEach(n => { n.classList.add("from-left"); reveal([n]); });
   });
-  document.querySelectorAll(".service, .game, .panel, .cta, .station, .form-card").forEach(n => n.classList.add("spot"));
+  document.querySelectorAll(".game, .panel, .cta, .station, .form-card").forEach(n => n.classList.add("spot"));
 }
 
 // Linien im Hintergrund: nur waagerecht und senkrecht, mit runden Ecken.
-// Ein heller Abschnitt wandert beim Scrollen über jede Bahn.
+// Sie laufen auf einem Raster nur durch freie Flächen, nie über Texte, Bilder oder Karten.
+// Sichtbar ist immer nur ein kurzes Stück, das beim Scrollen wandert; die Strecke selbst bleibt unsichtbar.
+// Pro Bild wird nur dieses kurze Stück neu gezeichnet, damit das Scrollen flüssig bleibt.
 function initSnakes() {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", "snakes");
   svg.setAttribute("aria-hidden", "true");
   document.body.prepend(svg);
+  const G = 24;            // Rastergröße in px
+  const PAD = 14;          // Abstand zu Inhalten
+  const FADE = [.07, .16, .32, .62];
+  const BLOCK = "main h1, main h2, main h3, main p, main li, main a, main button, main label, main input, main select, main textarea, main img, main table, main svg, .eyebrow, .crumbs, .brand, .card, .service, .game, .panel, .cta, .form-card, .station, .enzo-photo, .founder-photo, .product-visual, .notice, .hint, .tag, .chip, .app-badge, .stores, .result-count, footer.site .wrap > *";
   let snakes = [], W = 0, H = 0;
 
-  function pathD(pts, R) {
-    let d = `M${pts[0][0]},${pts[0][1]}`;
-    for (let i = 1; i < pts.length - 1; i++) {
-      const [px, py] = pts[i - 1], [x, y] = pts[i], [nx, ny] = pts[i + 1];
-      const inLen = Math.hypot(x - px, y - py), outLen = Math.hypot(nx - x, ny - y);
-      const r = Math.min(R, inLen / 2, outLen / 2);
+  function measureBlocked(cols, rows) {
+    const grid = new Uint8Array(cols * rows);
+    const root = document.documentElement;
+    root.classList.add("measuring");
+    const sy = scrollY;
+    document.querySelectorAll(BLOCK).forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x0 = Math.max(0, Math.floor((r.left - PAD) / G)), x1 = Math.min(cols - 1, Math.floor((r.right + PAD) / G));
+      const y0 = Math.max(0, Math.floor((r.top + sy - PAD) / G)), y1 = Math.min(rows - 1, Math.floor((r.bottom + sy + PAD) / G));
+      for (let y = y0; y <= y1; y++) grid.fill(1, y * cols + x0, y * cols + x1 + 1);
+    });
+    root.classList.remove("measuring");
+    // Kopfbereich oben freihalten
+    grid.fill(1, 0, cols * Math.ceil(80 / G));
+    return grid;
+  }
+
+  function samplePath(corners, R) {
+    // Ecken in eine dicht abgetastete Linie mit runden Kurven verwandeln
+    const pts = [];
+    const push = (x, y) => pts.push([x, y]);
+    push(...corners[0]);
+    for (let i = 1; i < corners.length; i++) {
+      const [x, y] = corners[i];
+      if (i === corners.length - 1) { push(x, y); break; }
+      const [px, py] = corners[i - 1], [nx, ny] = corners[i + 1];
+      const r = Math.min(R, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
       const ax = x - Math.sign(x - px) * r, ay = y - Math.sign(y - py) * r;
       const bx = x + Math.sign(nx - x) * r, by = y + Math.sign(ny - y) * r;
-      d += ` L${ax},${ay} Q${x},${y} ${bx},${by}`;
+      push(ax, ay);
+      for (let k = 1; k <= 6; k++) {
+        const t = k / 6, u = 1 - t;
+        push(u * u * ax + 2 * u * t * x + t * t * bx, u * u * ay + 2 * u * t * y + t * t * by);
+      }
     }
-    const last = pts[pts.length - 1];
-    return d + ` L${last[0]},${last[1]}`;
+    // gleichmäßig neu abtasten (alle 4 px)
+    const out = [pts[0]], cum = [0];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const seg = Math.hypot(x1 - x0, y1 - y0);
+      if (!seg) continue;
+      const steps = Math.max(1, Math.ceil(seg / 4));
+      for (let k = 1; k <= steps; k++) {
+        const t = k / steps;
+        out.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]);
+        cum.push(total + seg * t);
+      }
+      total += seg;
+    }
+    let minY = Infinity, maxY = -Infinity;
+    out.forEach(p => { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
+    return { pts: out, cum, L: total, minY, maxY };
   }
 
   function build() {
@@ -380,77 +428,95 @@ function initSnakes() {
     H = document.documentElement.scrollHeight;
     svg.setAttribute("width", W); svg.setAttribute("height", H);
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.innerHTML = "";
+    svg.textContent = "";
     snakes = [];
-    const G = 56, R = 26;
+    const cols = Math.ceil(W / G), rows = Math.ceil(H / G);
+    const grid = measureBlocked(cols, rows);
+    const free = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && !grid[y * cols + x];
     let seed = 20240801;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const count = Math.max(4, Math.min(14, Math.round(H / 620)));
-    for (let i = 0; i < count; i++) {
-      const fromLeft = i % 2 === 0;
-      let x = fromLeft ? -30 : W + 30;
-      let y = Math.round(((i + .2 + rnd() * .6) * H / count) / G) * G;
-      const pts = [[x, y]];
-      let horiz = true, hdir = fromLeft ? 1 : -1;
-      for (let s = 0; s < 18; s++) {
-        let len;
-        if (horiz) {
-          len = (3 + Math.floor(rnd() * 9)) * G;
-          x += hdir * len;
-          if (x < -30 || x > W + 30) { x = hdir > 0 ? W + 30 : -30; pts.push([x, y]); break; }
-        } else {
-          const vdir = rnd() < .72 ? 1 : -1;
-          len = (2 + Math.floor(rnd() * 5)) * G;
-          y = Math.max(G, Math.min(H - G, y + vdir * len));
+    const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    const want = Math.max(4, Math.min(16, Math.round(H / 480)));
+    for (let tries = 0; tries < want * 40 && snakes.length < want; tries++) {
+      const sx = Math.floor(rnd() * cols), sy = Math.floor(((snakes.length + rnd()) / want) * rows);
+      if (!free(sx, sy)) continue;
+      let x = sx, y = sy, d = Math.floor(rnd() * 4);
+      const used = [];
+      const corners = [[x, y]];
+      let cells = 0;
+      for (let leg = 0; leg < 14; leg++) {
+        const want = 4 + Math.floor(rnd() * 16);
+        let n = 0;
+        while (n < want && free(x + DIRS[d][0], y + DIRS[d][1])) {
+          x += DIRS[d][0]; y += DIRS[d][1]; n++;
+          grid[y * cols + x] = 2; used.push(y * cols + x);
         }
-        if (pts.length && pts[pts.length - 1][0] === x && pts[pts.length - 1][1] === y) continue;
-        pts.push([x, y]);
-        horiz = !horiz;
-        if (horiz) hdir = x < W * .25 ? 1 : x > W * .75 ? -1 : (rnd() < .5 ? 1 : -1);
+        cells += n;
+        if (n) corners.push([x, y]);
+        const turns = rnd() < .5 ? [(d + 1) % 4, (d + 3) % 4] : [(d + 3) % 4, (d + 1) % 4];
+        const next = turns.find(t => free(x + DIRS[t][0], y + DIRS[t][1]) && free(x + 2 * DIRS[t][0], y + 2 * DIRS[t][1]));
+        if (next === undefined) break;
+        d = next;
       }
-      if (pts.length < 2) continue;
-      const d = pathD(pts, R);
-      const mk = cls => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", cls); svg.appendChild(p); return p; };
-      mk("track");
-      const halo = mk("halo"), snake = mk("snake");
-      const L = snake.getTotalLength();
-      const sl = 140 + rnd() * 260;
-      [halo, snake].forEach(p => p.style.strokeDasharray = `${sl} ${L + sl}`);
-      snakes.push({ halo, snake, L, sl, speed: (.7 + rnd() * .9) * (rnd() < .5 ? 1 : -1), idle: 6 + rnd() * 14, start: rnd() * L });
+      if (cells < 22 || corners.length < 3) { used.forEach(i => grid[i] = 0); continue; }
+      // Nachbarzellen sperren, damit Linien nicht direkt nebeneinander laufen
+      used.forEach(i => { [-1, 1, -cols, cols].forEach(o => { if (grid[i + o] === 0) grid[i + o] = 3; }); });
+      const path = samplePath(corners.map(([cx, cy]) => [cx * G + G / 2, cy * G + G / 2]), 16);
+      const els = FADE.map((o, k) => {
+        const el = document.createElementNS(NS, "path");
+        el.setAttribute("class", k === FADE.length - 1 ? "snake head" : "snake");
+        el.style.opacity = o;
+        svg.appendChild(el);
+        return el;
+      });
+      snakes.push({ ...path, els, len: 140 + rnd() * 200, speed: (.6 + rnd() * .8) * (rnd() < .5 ? 1 : -1), idle: 8 + rnd() * 14, start: rnd() * path.L, shown: false });
     }
+  }
+
+  const idxAt = (cum, v) => { let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < v) lo = m + 1; else hi = m; } return lo; };
+  function subPath(s, a, b) {
+    a = Math.max(0, a); b = Math.min(s.L, b);
+    if (b - a < 1) return "";
+    const i0 = idxAt(s.cum, a), i1 = idxAt(s.cum, b);
+    let d = `M${s.pts[i0][0].toFixed(1)} ${s.pts[i0][1].toFixed(1)}`;
+    for (let i = i0 + 1; i <= i1; i++) d += `L${s.pts[i][0].toFixed(1)} ${s.pts[i][1].toFixed(1)}`;
+    return d;
   }
 
   let cur = scrollY, t0 = performance.now();
   function frame(now) {
-    cur += (scrollY - cur) * .09;
+    cur += (scrollY - cur) * .12;
     const t = (now - t0) / 1000;
+    const top = scrollY - 200, bottom = scrollY + innerHeight + 200;
     for (const s of snakes) {
-      const period = s.L + s.sl;
+      const visible = s.maxY > top && s.minY < bottom;
+      if (!visible) { if (s.shown) { s.els.forEach(e => e.setAttribute("d", "")); s.shown = false; } continue; }
+      const period = s.L + s.len;
       let head = (s.start + cur * s.speed + t * s.idle) % period;
       if (head < 0) head += period;
-      const off = s.sl - head;
-      s.snake.style.strokeDashoffset = off;
-      s.halo.style.strokeDashoffset = off;
+      const tail = head - s.len, part = s.len / s.els.length;
+      s.els.forEach((e, k) => e.setAttribute("d", subPath(s, tail + k * part, tail + (k + 1) * part + 1)));
+      s.shown = true;
     }
     if (!reduceMotion) requestAnimationFrame(frame);
   }
 
-  build();
-  requestAnimationFrame(frame);
-  let timer, lastW = W, lastH = H;
+  const start = () => { build(); requestAnimationFrame(frame); };
+  // erst messen, wenn Einblend-Animationen und Bilder stehen
+  if (document.readyState === "complete") setTimeout(start, 50); else addEventListener("load", () => setTimeout(start, 50));
+  let timer, lastW = 0, lastH = 0;
   new ResizeObserver(() => {
     clearTimeout(timer);
     timer = setTimeout(() => {
       const w = document.documentElement.clientWidth, h = document.documentElement.scrollHeight;
-      if (Math.abs(w - lastW) > 40 || Math.abs(h - lastH) > 120) { lastW = w; lastH = h; build(); if (reduceMotion) frame(performance.now()); }
-    }, 250);
+      if (Math.abs(w - lastW) > 20 || Math.abs(h - lastH) > 40) { lastW = w; lastH = h; build(); if (reduceMotion) frame(performance.now()); }
+    }, 300);
   }).observe(document.body);
 }
 
 function initScrollEffects() {
   const header = $("siteHeader"), bar = $("progress");
   const hero = document.querySelector(".hero .wrap");
-  const marquee = document.querySelector(".marquee-track");
   let ticking = false;
   const update = () => {
     ticking = false;
@@ -458,8 +524,7 @@ function initScrollEffects() {
     if (header) header.classList.toggle("scrolled", y > 12);
     if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (reduceMotion) return;
-    if (hero && y < innerHeight * 1.2) { hero.style.transform = `translateY(${y * .28}px)`; hero.style.opacity = String(Math.max(0, 1 - y / (innerHeight * .9))); }
-    if (marquee) marquee.style.transform = `translateX(${-(y * .45) % (marquee.scrollWidth / 2)}px)`;
+    if (hero && y < innerHeight * 1.2) hero.style.opacity = String(Math.max(0, 1 - y / (innerHeight * .9)));
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();

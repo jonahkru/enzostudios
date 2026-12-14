@@ -1,19 +1,84 @@
 <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
 <defs>
-<linearGradient id="oi-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1e22"/><stop offset="1" stop-color="#050506"/></linearGradient>
-<linearGradient id="oi-tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6e6e73"/></linearGradient>
-<radialGradient id="oi-glow" cx=".5" cy=".36" r=".46"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-<pattern id="oi-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/></pattern>
+  <radialGradient id="bg" cx=".5" cy=".45" r=".72">
+    <stop offset="0" stop-color="#2d1a4a"/>
+    <stop offset=".6" stop-color="#140b22"/>
+    <stop offset="1" stop-color="#07040c"/>
+  </radialGradient>
+  <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#c4a2ff" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#c4a2ff" stop-opacity="0"/>
+  </radialGradient>
+  <!-- Rohr-Schattierung quer über den Ring -->
+  <radialGradient id="tube" gradientUnits="userSpaceOnUse" cx="512" cy="512" r="372">
+    <stop offset=".46" stop-color="#3b3742"/>
+    <stop offset=".52" stop-color="#9c98a6"/>
+    <stop offset=".6" stop-color="#e7e5ec"/>
+    <stop offset=".7" stop-color="#ffffff"/>
+    <stop offset=".8" stop-color="#d4d1db"/>
+    <stop offset=".9" stop-color="#8f8a9b"/>
+    <stop offset=".965" stop-color="#d9d6e0"/>
+    <stop offset="1" stop-color="#4a4553"/>
+  </radialGradient>
+  <linearGradient id="light" x1=".1" y1=".05" x2=".9" y2=".95">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+    <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset=".75" stop-color="#1a0f2a" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#0b0612" stop-opacity=".65"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".5" stop-color="#7d7889"/>
+    <stop offset="1" stop-color="#e9e6f0"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b48cff" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#b48cff"/>
+    <stop offset=".5" stop-color="#ffffff"/>
+    <stop offset=".88" stop-color="#b48cff"/>
+    <stop offset="1" stop-color="#b48cff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="30" stdDeviation="28" flood-color="#000" flood-opacity=".7"/></filter>
+  <clipPath id="ringClip"><path clip-rule="evenodd" d="M512 140a372 372 0 1 1 0 744a372 372 0 1 1 0-744zM512 342a170 170 0 1 0 0 340a170 170 0 1 0 0-340z"/></clipPath>
 </defs>
-<rect width="1024" height="1024" fill="url(#oi-bg)"/>
-<rect width="1024" height="1024" fill="url(#oi-grid)"/>
-<rect width="1024" height="1024" fill="url(#oi-glow)"/>
-<path d="M-60 300 H330 V780 H694 V300 H1084" fill="none" stroke="#2c2c31" stroke-width="130" stroke-linejoin="round"/>
-<path d="M-60 300 H330 V780 H694 V300 H1084" fill="none" stroke="#f5f5f7" stroke-opacity=".45" stroke-width="5" stroke-dasharray="22 26"/>
-<g fill="#f5f5f7"><circle cx="110" cy="300" r="26"/><circle cx="220" cy="300" r="19" opacity=".65"/><circle cx="330" cy="430" r="14" opacity=".35"/></g>
-<line x1="512" y1="268" x2="132" y2="300" stroke="#f5f5f7" stroke-width="6" stroke-opacity=".7"/>
-<polygon points="438,690 586,690 566,340 458,340" fill="url(#oi-tw)"/>
-<polygon points="410,340 614,340 584,270 440,270" fill="#f5f5f7"/>
-<rect x="497" y="170" width="30" height="104" rx="6" fill="#f5f5f7"/>
-<rect x="420" y="690" width="184" height="34" rx="8" fill="#d1d1d6"/>
+
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<ellipse cx="512" cy="930" rx="360" ry="44" fill="url(#floor)"/>
+
+<!-- Die Linie liegt hinter dem Ring und leuchtet durch -->
+<rect x="0" y="470" width="1024" height="84" fill="#a77bff" opacity=".6" filter="url(#b40)"/>
+<rect x="40" y="498" width="944" height="28" rx="14" fill="url(#beam)" opacity=".8" filter="url(#b14)"/>
+<rect x="60" y="505" width="904" height="14" rx="7" fill="url(#beam)"/>
+<rect x="300" y="509" width="424" height="6" rx="3" fill="#ffffff"/>
+
+<!-- Chrom-Ring -->
+<g filter="url(#shadow)">
+  <path fill-rule="evenodd" d="M512 140a372 372 0 1 1 0 744a372 372 0 1 1 0-744zM512 342a170 170 0 1 0 0 340a170 170 0 1 0 0-340z" fill="url(#tube)"/>
+</g>
+<g clip-path="url(#ringClip)">
+  <rect width="1024" height="1024" fill="url(#light)"/>
+  <!-- violetter Widerschein der Linie im Metall -->
+  <rect x="0" y="440" width="1024" height="144" fill="#b48cff" opacity=".35" filter="url(#b40)"/>
+  <rect x="0" y="496" width="1024" height="32" fill="#e6d8ff" opacity=".55" filter="url(#b14)"/>
+  <!-- Glanzlichter -->
+  <path d="M215 470 A300 300 0 0 1 440 228" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" opacity=".7" filter="url(#b14)"/>
+  <path d="M240 450 A275 275 0 0 1 420 258" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M700 790 A300 300 0 0 0 805 660" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".6" filter="url(#b5)"/>
+  <!-- kleine Tropfen wie beim unoVenti-Symbol -->
+  <g fill="#ffffff">
+    <circle cx="745" cy="330" r="9" opacity=".85"/><circle cx="742" cy="327" r="3.5" fill="#2a2433" opacity=".25"/>
+    <circle cx="300" cy="700" r="7" opacity=".7"/>
+    <circle cx="640" cy="800" r="6" opacity=".6"/>
+    <circle cx="820" cy="560" r="5" opacity=".55"/>
+  </g>
+</g>
+<circle cx="512" cy="512" r="370" fill="none" stroke="url(#rim)" stroke-width="5" opacity=".9"/>
+<circle cx="512" cy="512" r="172" fill="none" stroke="url(#rim)" stroke-width="5" opacity=".8"/>
+
+<!-- Lichtpunkte, wo die Linie austritt -->
+<circle cx="142" cy="512" r="16" fill="#ffffff" filter="url(#b5)"/>
+<circle cx="882" cy="512" r="16" fill="#ffffff" filter="url(#b5)"/>
 </svg>

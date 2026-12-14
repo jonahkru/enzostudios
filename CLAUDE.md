@@ -25,10 +25,10 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 
 ## Struktur
 
-- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Laufband, Digitallösungen, Development, Shop-Highlights `#featured`, Teaser „Wer wir sind“, Kontakt)
+- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, Shop-Highlights `#featured`, Teaser „Wer wir sind“, Kontakt)
 - `digitalloesungen.html`: Leistungen im Detail und Arbeitsweise
 - `development.html`: unoVenti (Roguelike-Blackjack, 01.01.2027) und Obsidian Line (Tower Defense mit TCG-Charakter, 01.03.2027), Store-Buttons mit Coming-soon-Overlay
-- `shop.html`: alle Produkte mit Suche, Set-Filtern, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“
+- `shop.html`: nur großer Titel „Shop“, darunter Suche, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“ (keine Set-Buttons)
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
 - `kontakt.html`: Kontaktformular. Ohne `CONTACT_ENDPOINT` in `assets/app.js` öffnet es das E-Mail-Programm mit fertiger Nachricht.
@@ -36,7 +36,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
   nur GitHub-Nutzer `jonahkru`. Schreibt `assets/produkte.js` und hochgeladene Bilder (`img/produkte/`) per GitHub-API direkt auf `main`.
 - `spiele.html`, `sammelkarten.html`: nur Weiterleitungen auf die neuen Seiten
-- `impressum.html`, `datenschutz.html`
+- `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`)
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
 - `img/`: Logo `splash_screen.png` (per CSS-Crop in `.brand`), unoVenti-Symbol `Design ohne Titel 17.png`, `obsidian-line-icon.svg`,
@@ -53,9 +53,13 @@ Schwarz-weiß, sehr modern, fast schwarzer Hintergrund. Farben als CSS-Variablen
 (`--bg #0c0c0d`, `--card #161618`, `--line #26262a`, `--text #f5f5f7`, `--muted #8e8e93`, `--dim #5c5c61`).
 Systemschrift, große enge Überschriften, abgerundete Karten, dezente Raster im Hero.
 Dynamisch: Einblenden beim Scrollen (`.rv`), Glow beim Hovern über Buttons und Karten, Lichtkegel auf Karten (`.spot`),
-Fortschrittsbalken oben, Laufband auf der Startseite und im Hintergrund helle Linien (`.snakes`, SVG), die nur waagerecht
-und senkrecht mit runden Ecken verlaufen und beim Scrollen wandern. `prefers-reduced-motion` schaltet die Bewegung ab.
-App-Symbole wie im App Store: quadratisch, `border-radius: 22.37%` (`.app-icon`).
+Fortschrittsbalken oben und im Hintergrund helle Linien (`.snakes`, SVG), die nur waagerecht und senkrecht mit runden Ecken
+verlaufen und beim Scrollen wandern. Sie laufen auf einem 24-px-Raster nur durch freie Flächen (nie über Text, Bilder, Karten),
+ihre Strecke ist unsichtbar, pro Bild wird nur das kurze sichtbare Stück neu gezeichnet. Auf sehr schmalen Bildschirmen gibt es
+kaum freie Fläche, dort erscheinen meist keine Linien. Kein Laufband, kein Scroll-Hinweis. `prefers-reduced-motion` schaltet die Bewegung ab.
+Leistungen (`.services`/`.service`) als Liste mit Trennlinien statt Kacheln.
+App-Symbole wie im App Store: quadratisch, `border-radius: 22.37%` (`.app-icon`). Obsidian Line: Chrom-„O“ auf Violett mit leuchtender Linie, im Stil des unoVenti-„V“.
+Store-Buttons: Google Play steckt in einem Rahmen wie Steam (`.store.gp`), damit alle Ränder gleich dick sind.
 
 ## Produkte pflegen (`assets/produkte.js`)
 
@@ -79,7 +83,7 @@ Am besten über `admin.html`. Felder: `id`, `set` ("30" = 30 Jahre, "dh" = Delta
 
 ## Offene Punkte
 
-- Produktbilder: Jonah möchte Bilder von Cardmarket. Vorher klären, ob die Nutzungsrechte vorliegen (Regel oben).
+- Produktbilder: Jonah möchte Bilder von Cardmarket. Cardmarket blockiert automatische Zugriffe (Cloudflare-Prüfung), Bilder also selbst speichern und im Admin hochladen. Nutzungsrechte klären (Regel oben).
 - Kontaktformular: für direktes Senden ohne E-Mail-Programm einen Formulardienst einrichten und `CONTACT_ENDPOINT` setzen, Datenschutz ergänzen.
 - Echte Kundenkonten bräuchten ein Backend (z. B. Supabase oder Firebase).
 - `img/jonah-krueger-raw.jpg` ist ein Bildschirmfoto (1054×621), das eigentliche Foto ist der linke Bereich 621×621.
