@@ -28,7 +28,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, Shop-Highlights `#featured`, Teaser „Wer wir sind“, Kontakt)
 - `digitalloesungen.html`: Leistungen im Detail und Arbeitsweise
 - `development.html`: unoVenti (Roguelike-Blackjack, 01.01.2027) und Obsidian Line (Tower Defense mit TCG-Charakter, 01.03.2027), Store-Buttons mit Coming-soon-Overlay
-- `shop.html`: nur großer Titel „Shop“, darunter Suche, Sortierung (Preis auf/ab, Name) und Checkbox „Nur verfügbare“ (keine Set-Buttons)
+- `shop.html`: derzeit nur großer Titel „Shop“ und „Coming soon.“ (keine Produkte, keine Suche). Für den Start Suche, Sortierung und `#productGrid` wieder einbauen (`initShopPage()` in `app.js` ist noch da, siehe Git-Verlauf).
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
 - `kontakt.html`: ein Satz, große E-Mail-Adresse und Button „Jetzt kontaktieren“ (mailto). Kein Kontaktformular (Jonahs ausdrücklicher Wunsch, auch nachdem auf das Risiko hingewiesen wurde: ohne zweiten schnellen Kontaktweg neben E-Mail ist das Impressum angreifbar, EuGH C-298/07).
@@ -46,7 +46,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214g`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214h`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.

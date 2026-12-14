@@ -384,3 +384,9 @@ footer.site a:hover{color:var(--text);text-shadow:0 0 12px rgba(255,255,255,.5)}
 .withdraw-link:hover{border-color:var(--text);box-shadow:var(--glow-soft)}
 .contact-form{max-width:820px;margin-top:72px}
 .contact-form h2{font-size:22px;margin:0 0 18px}
+
+/* ---------- Shop: Coming soon ---------- */
+.coming-soon{padding:40px 0 120px}
+.coming-title{font-size:clamp(48px,9vw,120px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin:6px 0 28px}
+.coming-text{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:620px;margin:0}
+.coming-text a{color:var(--text);text-underline-offset:3px}
