@@ -44,6 +44,9 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `admin.html` + `assets/admin.js`: Produkte und Sets verwalten. Anmeldung mit GitHub Fine-grained Token (Contents read/write auf dieses Repo),
   nur GitHub-Nutzer `jonahkru`. Schreibt `assets/produkte.js` und hochgeladene Bilder (`img/produkte/`) per GitHub-API direkt auf `main`.
 - `spiele.html`, `sammelkarten.html`: nur Weiterleitungen auf die neuen Seiten
+- `wernersshop/index.html`: passwortgeschützte Kundenvorschau für Werners Shop (StatiCrypt, AES im Browser). Die unverschlüsselte
+  Fassung liegt nicht im Repo; zum Ändern mit dem Passwort entschlüsseln, bearbeiten und wieder verschlüsseln. Passwort nie ins Repo schreiben.
+  `wernershop/` (ein s) leitet nur auf `wernersshop/` weiter.
 - `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt alle Rechtstexte und „Vertrag widerrufen“.
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
