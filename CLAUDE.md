@@ -49,7 +49,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `wernershop/` (ein s) leitet nur auf `wernersshop/` weiter.
 - `spielwarenseidel/index.html` und `spielendentdecken/index.html`: weitere passwortgeschützte Kundenvorschauen (StatiCrypt, gleiches Vorgehen).
   Jede Vorschau hat ein eigenes, zum Laden passendes Design (nicht nur andere Farben). Bei Spielend entdecken gibt es 3 Produkte
-  mit Detailansicht, aber keinen Kauf. Produktbilder sind eigene Zeichnungen, keine Hersteller- oder Shopfotos.
+  mit Detailansicht, aber keinen Kauf. Produktbilder werden auf Jonahs Wunsch direkt vom Server des Kunden (spielend-entdecken.de) geladen.
 - `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt alle Rechtstexte und „Vertrag widerrufen“.
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
