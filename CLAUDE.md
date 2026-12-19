@@ -47,6 +47,9 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `wernersshop/index.html`: passwortgeschützte Kundenvorschau für Werners Shop (StatiCrypt, AES im Browser). Die unverschlüsselte
   Fassung liegt nicht im Repo; zum Ändern mit dem Passwort entschlüsseln, bearbeiten und wieder verschlüsseln. Passwort nie ins Repo schreiben.
   `wernershop/` (ein s) leitet nur auf `wernersshop/` weiter.
+- `spielwarenseidel/index.html` und `spielendentdecken/index.html`: weitere passwortgeschützte Kundenvorschauen (StatiCrypt, gleiches Vorgehen).
+  Jede Vorschau hat ein eigenes, zum Laden passendes Design (nicht nur andere Farben). Bei Spielend entdecken gibt es 3 Produkte
+  mit Detailansicht, aber keinen Kauf. Produktbilder sind eigene Zeichnungen, keine Hersteller- oder Shopfotos.
 - `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt alle Rechtstexte und „Vertrag widerrufen“.
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
