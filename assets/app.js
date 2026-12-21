@@ -59,8 +59,7 @@ function renderLayout() {
         <div><a href="digitalloesungen.html">Digitallösungen</a> · <a href="development.html">Development</a> · <a href="ueber-uns.html">Wer wir sind</a> · <a href="kontakt.html">Kontakt</a></div>
       </div>
       <div class="foot foot-legal">
-        <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="versand.html">Versand und Zahlung</a></div>
-        <a class="withdraw-link" href="vertrag-widerrufen.html">Vertrag widerrufen</a>
+        <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
       </div>
       <p class="legal">Apple und App Store sind Marken von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC. Steam und das Steam-Logo sind Marken der Valve Corporation.</p>
     </div></footer>

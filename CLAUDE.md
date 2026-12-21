@@ -8,7 +8,8 @@ Sprache der Website: Deutsch, Kunden werden gesiezt.
 
 **Stand 21.12.2026: Der Shop ist vorerst komplett von der Seite genommen (Jonahs Wunsch).** Kein Menü- oder Fußzeilenlink „Shop“,
 kein Warenkorb-Button im Kopf, kein Shop-Bereich auf der Startseite. `shop.html`, `produkt.html` und `sammelkarten.html` leiten
-nur noch auf die Startseite um. Die Rechtstexte (AGB, Widerruf, Versand, Vertrag widerrufen) bleiben verlinkt.
+nur noch auf die Startseite um. Die Fußzeile verlinkt nur noch Impressum und Datenschutz; AGB, Widerrufsbelehrung, Versand und
+„Vertrag widerrufen“ sind nicht mehr verlinkt (Seiten liegen noch im Repo, für den Shop-Start Links in `renderLayout()` wieder einsetzen).
 Für den Shop-Start: Commit „Shop vorerst von der Seite genommen“ zurücknehmen (bringt Menülink, Warenkorb, Startseitenbereich und die alte `shop.html` zurück).
 
 Davor (Dezember 2026) ist Pokémon komplett von der Seite verschwunden: `produkt.html` leitet um, `assets/produkte.js` wird nur noch von `admin.html` geladen,
@@ -54,14 +55,14 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 - `spielwarenseidel/index.html` und `spielendentdecken/index.html`: weitere passwortgeschützte Kundenvorschauen (StatiCrypt, gleiches Vorgehen).
   Jede Vorschau hat ein eigenes, zum Laden passendes Design (nicht nur andere Farben). Bei Spielend entdecken gibt es 3 Produkte
   mit Detailansicht, aber keinen Kauf. Produktbilder werden auf Jonahs Wunsch direkt vom Server des Kunden (spielend-entdecken.de) geladen.
-- `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt alle Rechtstexte und „Vertrag widerrufen“.
+- `impressum.html`, `datenschutz.html`: im gemeinsamen Layout (`.legal-text`). Fußzeile verlinkt derzeit nur Impressum und Datenschutz (Shop-Rechtstexte vorerst ausgeblendet).
 - `assets/style.css`: gemeinsames Design, `assets/app.js`: Kopf/Fuß, Produktkarten, Shop, Warenkorb, Formulare, Bewegungseffekte
 - `assets/produkte.js`: Produktdaten (`SETS`, `PRODUCTS`) als JSON-Konstanten; Format muss bleiben, weil der Admin es liest und schreibt
 - `img/`: Logo `splash_screen.png` (per CSS-Crop in `.brand`), unoVenti-Symbol `Design ohne Titel 17.png`, `obsidian-line-icon.svg`,
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261221a`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261221b`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.
