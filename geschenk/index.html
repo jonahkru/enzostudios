@@ -90,6 +90,9 @@
   .hint{margin-top:12px;text-align:center;color:var(--gold);font-weight:600;min-height:22px}
   .sig{margin-top:22px;text-align:center;color:var(--muted)}
   .hidden{display:none}
+  .v-date{margin-top:14px;font-size:16px;color:var(--gold);font-weight:600}
+  .sound{position:fixed;right:14px;bottom:14px;z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid rgba(242,201,76,.6);background:rgba(14,38,28,.9);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .small{font-size:14px;margin-top:8px}
   canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 </style>
 </head>
@@ -98,6 +101,7 @@
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <canvas id="confetti"></canvas>
 <main><div id="app"></div></main>
+<button class="sound" id="snd" aria-label="Ton an oder aus">🔊</button>
 
 <script>
 const LEVELS = 7;
@@ -116,14 +120,15 @@ function gate(){
   card(`<div class="kicker">Ho ho ho …</div>
     <div class="big">🎁</div>
     <h1>Unterm Baum wartet etwas auf dich.</h1>
-    <p>Aber der Weihnachtsmann gibt es nur raus, wenn du das Passwort kennst.</p>
+    <p>Vorher wartet aber ein kleines Quiz mit 6 Fragen auf dich. Erst wenn du alle geschafft hast, rückt der Weihnachtsmann dein Geschenk raus.</p>
+    <p class="small">Zum Starten brauchst du das Passwort. Am besten mit Ton 🔊</p>
     <input id="pw" type="password" autocomplete="off" autocapitalize="off" placeholder="Passwort">
     <button class="btn" id="go">Auspacken</button>
     <div class="msg"></div>`);
   const pw=document.getElementById("pw");
   const go=()=>{
-    if(pw.value.trim()==="Rolf"){store("gk2_ok","1");next()}
-    else{shake();say(["Nope. Versuch's nochmal.","Kalt. Eiskalt. Wie am Nordpol.","Tipp: Groß- und Kleinschreibung zählt."][Math.floor(Math.random()*3)])}
+    if(pw.value.trim()==="Rolf"){store("gk2_ok","1");startMusic();yay();next()}
+    else{shake();oh();say(["Nope. Versuch's nochmal.","Kalt. Eiskalt. Wie am Nordpol.","Tipp: Groß- und Kleinschreibung zählt."][Math.floor(Math.random()*3)])}
   };
   document.getElementById("go").onclick=go;
   pw.onkeydown=e=>{if(e.key==="Enter")go()};
@@ -137,8 +142,8 @@ function mc(n,title,text,media,opts,right,wrongMsgs,rightMsg){
   let wi=0,done=false;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     if(done)return;
-    if(+b.dataset.i===right){done=true;b.classList.add("ok");say(rightMsg);setTimeout(next,1300)}
-    else{b.classList.add("no");shake();say(typeof wrongMsgs==="function"?wrongMsgs(+b.dataset.i):wrongMsgs[wi++%wrongMsgs.length])}
+    if(+b.dataset.i===right){done=true;b.classList.add("ok");yay();setTimeout(next,1300)}
+    else{b.classList.add("no");shake();oh()}
   });
 }
 
@@ -165,14 +170,13 @@ function q3(){
   const reacts=["Charmant, aber nicht lustig genug.","Kussmund? Viel zu romantisch. Nochmal!","Zu sympathisch. Nächster Versuch!"];
   card(progress(3)+`<div class="kicker">Frage 3 von 6</div>
     <h1>Welches Gesicht ist das lustigste?</h1>
-    <p>Die Wichtel-Jury hat eine klare Meinung.</p>
     <div class="faces">${FACES.map((src,i)=>`<button class="face" data-i="${i}"><img src="${src}" alt="Gesicht ${i+1}"></button>`).join("")}</div>
     <div class="msg"></div>`);
   let done=false;
   app.querySelectorAll(".face").forEach(b=>b.onclick=()=>{
     if(done)return;const i=+b.dataset.i;
-    if(i===3){done=true;b.classList.add("right");say("JA! Der Silberblick gewinnt! 🏆");setTimeout(next,1400)}
-    else{b.classList.add("wrong");shake();say(reacts[i])}
+    if(i===3){done=true;b.classList.add("right");yay();setTimeout(next,1400)}
+    else{b.classList.add("wrong");shake();oh()}
   });
 }
 
@@ -191,14 +195,14 @@ function q4(){
   let lit=0;
   app.querySelectorAll(".candle").forEach(b=>b.onclick=()=>{
     if(b.classList.contains("on"))return;
-    b.classList.add("on");lit++;document.getElementById("count").textContent=lit+" / 6 Kerzen";
-    if(lit===6){document.getElementById("tree").classList.add("lit");say("Wunderschön! Der Baum strahlt. ✨");setTimeout(next,1800)}
+    b.classList.add("on");lit++;chime(lit);document.getElementById("count").textContent=lit+" / 6 Kerzen";
+    if(lit===6){document.getElementById("tree").classList.add("lit");setTimeout(yay,250);setTimeout(next,1800)}
   });
 }
 
-/* ---------- Frage 5: Scherzfrage ---------- */
+/* ---------- Frage 5 ---------- */
 function q5(){
-  mc(5,"Scherzfrage: Wie nennt man einen Schneemann im Sommer?","",
+  mc(5,"Wie nennt man einen Schneemann im Sommer?","",
     "",["Frosty im Urlaub","Eiskaffee","Pfütze","Arbeitslos"],2,
     ["Auch lustig, aber nein.","Fast! Aber denk mal flüssiger.","Knapp daneben. Er ist eher … geschmolzen."],
     "Genau: eine Pfütze! 💧😄");
@@ -218,8 +222,8 @@ function q6(){
   const inp=document.getElementById("code");
   const ok=["22012027","2212027","220127","22127"];
   const go=()=>{const d=inp.value.replace(/\D/g,"");
-    if(ok.includes(d)){say("Richtig! 🎉 Der Weihnachtsmann packt aus …");setTimeout(next,1300)}
-    else{shake();say("Leider falsch. Versuch's nochmal.")}};
+    if(ok.includes(d)){yay();setTimeout(next,1300)}
+    else{shake();oh()}};
   document.getElementById("go").onclick=go;
   inp.onkeydown=e=>{if(e.key==="Enter")go()};
   document.getElementById("tip").onclick=()=>{document.getElementById("hint").textContent="Frag Dagmar und Bernd 😉"};
@@ -235,13 +239,61 @@ function gift(){
       <div class="v-kicker">✨ Gutschein ✨</div>
       <div class="v-main">Du bist zum Essen beim Schwan eingeladen! 🦢</div>
       <div class="v-then">… und anschließend geht's in den Pub deiner Wahl 🍻<span>(z. B. ins Irish Pub)</span></div>
-      <div class="v-extra">🎾 Wahlweise vorher: eine Runde Padel mit 2 weiteren Personen deiner Wahl</div>
+      <div class="v-date">📅 Vorgeschlagenes Datum: 22.01.2027</div>
+      <div class="v-extra">🎾 Wahlweise zusätzlich vorher eine Runde Padel mit 2 weiteren Personen deiner Wahl</div>
     </div>
-    <div class="sig">Mach einen Screenshot, damit du ihn nicht verlierst.<br><br>Jonah</div>
+    <div class="sig">Mach einen Screenshot, damit du ihn nicht verlierst.<br><br>Dein Wichtel 🎁</div>
     <button class="link" id="again">Quiz nochmal spielen</button>`);
   document.getElementById("again").onclick=()=>{level=1;store("gk2_level","1");render()};
-  confetti();
+  confetti();setTimeout(yay,200);
 }
+
+
+/* ---------- Ton: Jingle Bells, Jubel und Oh ---------- */
+const AC=window.AudioContext||window.webkitAudioContext;
+let ac=null,master=null,music=null,muted=store("gk2_mute")==="1",musicOn=false,timer=null;
+function audio(){
+  if(!AC)return null;
+  if(!ac){try{ac=new AC()}catch(e){return null}
+    master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);
+    music=ac.createGain();music.gain.value=0.16;music.connect(master);}
+  if(ac.state==="suspended")ac.resume();
+  return ac;
+}
+function tone(f,t,d,type,vol,dest,a){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(a||0.01));g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+0.05);return o}
+let noiseBuf=null;
+function bells(t){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*0.08,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+  const n=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;h.type="highpass";h.frequency.value=6500;g.gain.value=0.35;
+  n.connect(h);h.connect(g);g.connect(music);n.start(t)}
+const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+const MEL=[["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+ ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2],
+ ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+ ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["G",1],["G",1],["F",1],["D",1],["C",4],[null,2]];
+const BEAT=0.3;let mi=0,mt=0,bt=0;
+function startMusic(){if(!audio()||musicOn)return;musicOn=true;mt=bt=ac.currentTime+0.15;mi=0;
+  timer=setInterval(()=>{const end=ac.currentTime+0.5;
+    while(mt<end){const [n,b]=MEL[mi];if(n){tone(N[n],mt,b*BEAT*0.95,"triangle",0.5,music);tone(N[n]*2,mt,Math.min(0.5,b*BEAT),"sine",0.12,music)}
+      mt+=b*BEAT;mi=(mi+1)%MEL.length}
+    while(bt<end){bells(bt);bt+=BEAT}
+  },100)}
+function yay(){if(!audio())return;const t=ac.currentTime+0.02;
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,t+i*0.08,0.35,"square",0.12));
+  [1046.5,1318.5,1568].forEach(f=>tone(f,t+0.34,0.9,"triangle",0.16));
+  for(let i=0;i<8;i++)tone(2000+Math.random()*2500,t+0.35+i*0.06,0.15,"sine",0.05)}
+function oh(){if(!audio())return;const t=ac.currentTime+0.02,fs=[233.1,220,207.7,196];
+  fs.forEach((f,i)=>{const last=i===3,d=last?1.1:0.32,st=t+i*0.34;
+    const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(f,st);
+    if(last){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=6;lg.gain.value=4;l.connect(lg);lg.connect(o.frequency);l.start(st);l.stop(st+d)}
+    lp.type="lowpass";lp.frequency.value=900;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.22,st+0.04);g.gain.setValueAtTime(0.22,st+d*0.7);g.gain.exponentialRampToValueAtTime(0.0001,st+d);
+    o.connect(lp);lp.connect(g);g.connect(master);o.start(st);o.stop(st+d+0.05)})}
+function chime(k){if(!audio())return;const t=ac.currentTime+0.01;tone(880*Math.pow(1.12246,k-1),t,0.6,"sine",0.18);tone(1760*Math.pow(1.12246,k-1),t,0.3,"sine",0.05)}
+const snd=document.getElementById("snd");
+function paintSnd(){snd.textContent=muted?"🔇":"🔊"}paintSnd();
+snd.onclick=()=>{muted=!muted;store("gk2_mute",muted?"1":"0");paintSnd();if(audio()){master.gain.value=muted?0:1;if(!muted)startMusic()}};
+document.addEventListener("pointerdown",()=>{if(level>0&&!muted)startMusic()});
 
 const steps=[gate,q1,q2,q3,q4,q5,q6,gift];
 function render(){steps[Math.min(level,steps.length-1)]();window.scrollTo(0,0)}
