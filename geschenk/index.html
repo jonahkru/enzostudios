@@ -128,7 +128,7 @@ function gate(){
     <div class="msg"></div>`);
   const pw=document.getElementById("pw");
   const go=()=>{
-    if(pw.value.trim()==="Rolf"){store("gk2_ok","1");startMusic();yay();next()}
+    if(pw.value.trim()==="Rolf"){store("gk2_ok","1");startMusic();next()}
     else{shake();oh();say(["Nope. Versuch's nochmal.","Kalt. Eiskalt. Wie am Nordpol.","Tipp: Groß- und Kleinschreibung zählt."][Math.floor(Math.random()*3)])}
   };
   document.getElementById("go").onclick=go;
@@ -244,7 +244,7 @@ function gift(){
     <div class="sig">Mach einen Screenshot, damit du ihn nicht verlierst.<br><br>Dein Wichtel 🎁</div>
     <button class="link" id="again">Quiz nochmal spielen</button>`);
   document.getElementById("again").onclick=()=>{level=1;store("gk2_level","1");render()};
-  confetti();setTimeout(yay,200);
+  confetti();
 }
 
 
