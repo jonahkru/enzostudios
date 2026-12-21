@@ -6,8 +6,12 @@ Sprache der Website: Deutsch, Kunden werden gesiezt.
 
 ## Zweck
 
-**Stand Dezember 2026: Pokémon ist vorerst komplett von der Seite verschwunden (Jonahs Wunsch).** Shop und Startseite zeigen nur
-„Coming soon.“, `produkt.html` leitet auf `shop.html` um, `assets/produkte.js` wird nur noch von `admin.html` geladen,
+**Stand 21.12.2026: Der Shop ist vorerst komplett von der Seite genommen (Jonahs Wunsch).** Kein Menü- oder Fußzeilenlink „Shop“,
+kein Warenkorb-Button im Kopf, kein Shop-Bereich auf der Startseite. `shop.html`, `produkt.html` und `sammelkarten.html` leiten
+nur noch auf die Startseite um. Die Rechtstexte (AGB, Widerruf, Versand, Vertrag widerrufen) bleiben verlinkt.
+Für den Shop-Start: Commit „Shop vorerst von der Seite genommen“ zurücknehmen (bringt Menülink, Warenkorb, Startseitenbereich und die alte `shop.html` zurück).
+
+Davor (Dezember 2026) ist Pokémon komplett von der Seite verschwunden: `produkt.html` leitet um, `assets/produkte.js` wird nur noch von `admin.html` geladen,
 der Pokémon-Markenhinweis ist aus Fußzeile und Impressum entfernt. Für den Shop-Start: `produkt.html` aus dem Git-Verlauf
 (vor Commit „Pokémon vorerst entfernt“) zurückholen, `produkte.js` wieder einbinden und den Markenhinweis wieder einsetzen.
 
@@ -30,10 +34,10 @@ Nicht anfassen ohne ausdrückliche Anweisung:
 
 ## Struktur
 
-- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, Shop-Bereich mit „Coming soon.“ (`#featured` für den Start wieder einbauen), Kontakt; kein Teaser „Wer wir sind“)
+- `index.html`: Startseite (Hero mit Slogan „Digitale Lösungen. Gebaut, um zu wirken.“, Digitallösungen, Development, derzeit ohne Shop-Bereich (für den Start wieder einbauen, inkl. `#featured`), Kontakt; kein Teaser „Wer wir sind“)
 - `digitalloesungen.html`: Leistungen im Detail und Arbeitsweise
 - `development.html`: unoVenti (Roguelike-Blackjack, 01.01.2027) und Obsidian Line (Tower Defense mit TCG-Charakter, 01.03.2027), Store-Buttons mit Coming-soon-Overlay
-- `shop.html`: derzeit nur großer Titel „Shop“ und „Coming soon.“ (keine Produkte, keine Suche). Für den Start Suche, Sortierung und `#productGrid` wieder einbauen (`initShopPage()` in `app.js` ist noch da, siehe Git-Verlauf).
+- `shop.html`: derzeit nur Weiterleitung auf die Startseite (Shop vorerst offline). Vorher: großer Titel „Shop“ und „Coming soon.“. Für den Start Suche, Sortierung und `#productGrid` wieder einbauen (`initShopPage()` in `app.js` ist noch da, siehe Git-Verlauf).
 - `produkt.html?p=<id>`: Produktdetailseite mit Merkliste und „Vormerken“
 - `ueber-uns.html`: „Wer wir sind“: Gründer mit drei Stationen (ohne Firmen und Jobtitel), Enzo (`img/enzo.png`, freigestellt)
 - `kontakt.html`: ein Satz, große E-Mail-Adresse und Button „Jetzt kontaktieren“ (mailto). Kein Kontaktformular (Jonahs ausdrücklicher Wunsch, auch nachdem auf das Risiko hingewiesen wurde: ohne zweiten schnellen Kontaktweg neben E-Mail ist das Impressum angreifbar, EuGH C-298/07).
@@ -57,7 +61,7 @@ Nicht anfassen ohne ausdrückliche Anweisung:
   `enzo.png`, `jonah-krueger-raw.jpg`, `obsidian-line.svg` (ungenutzt)
 - `robots.txt` und `<meta name="robots" content="noindex, nofollow">`: Seite soll bis zum echten Start nicht in Suchmaschinen
 
-CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261214i`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
+CSS und JS werden mit `?v=…` eingebunden (z. B. `assets/style.css?v=20261221a`). Nach jeder Änderung an CSS/JS die Nummer in allen HTML-Dateien erhöhen, sonst sehen Besucher bis zu 10 Minuten die alte Fassung (GitHub Pages cacht 600 s).
 Weiches Scrollen per Mausrad/Trackpad: `initSmoothScroll()` in `app.js` (nicht auf Touch-Geräten).
 
 Jede Seite hat `<div id="site-header">` und `<div id="site-footer">`, die `app.js` ersetzt.

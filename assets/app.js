@@ -44,12 +44,10 @@ function renderLayout() {
       <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
         ${link("digitalloesungen.html", "Digitallösungen", "digital")}
         ${link("development.html", "Development", "dev")}
-        ${link("shop.html", "Shop", "shop")}
         ${link("ueber-uns.html", "Wer wir sind", "about")}
         ${link("kontakt.html", "Kontakt", "kontakt")}
       </nav>
       <div class="nav-right">
-        <button class="cart-btn" id="cartBtn" aria-label="Warenkorb öffnen">${ICON.bag}<span class="cart-count" id="cartCount">0</span></button>
         <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false">☰</button>
       </div>
     </div></header>`;
@@ -58,7 +56,7 @@ function renderLayout() {
     <footer class="site"><div class="wrap">
       <div class="foot">
         <div>© ${new Date().getFullYear()} Enzo Studios · <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div>
-        <div><a href="digitalloesungen.html">Digitallösungen</a> · <a href="development.html">Development</a> · <a href="shop.html">Shop</a> · <a href="ueber-uns.html">Wer wir sind</a> · <a href="kontakt.html">Kontakt</a></div>
+        <div><a href="digitalloesungen.html">Digitallösungen</a> · <a href="development.html">Development</a> · <a href="ueber-uns.html">Wer wir sind</a> · <a href="kontakt.html">Kontakt</a></div>
       </div>
       <div class="foot foot-legal">
         <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a> · <a href="versand.html">Versand und Zahlung</a></div>
